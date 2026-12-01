@@ -1,0 +1,280 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { attraction } from '../data/site';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const cn = locale === 'zh-Hans';
+const lp = (path: string) => localizedPath(locale, path);
+
+const texts = {
+  'zh-Hant-TW': {
+    eyebrow: '實拍古蹟專題 · 建築沿革',
+    title: '清金門鎮總兵署建築歷史：從清初格局到清末官署模型',
+    intro: '從一座 1:75 的官署模型開始，把頭門、大堂、東西科房、內署與庭院的位置看清楚；再沿著館內的歷史圖說，走過清初、清末和近現代的建築變化。',
+    seo: '清金門鎮總兵署建築沿革詳解：清初配置、道光同治年間 1:75 官署模型、清末東西科房及內署空間，以及 1945 年以後的整修改建。附現場拍攝的模型與歷史展板照片。',
+    facts: [['1682 年','陳龍改建後浦官署'],['1763 年','早期格局的文獻圖說'],['道光・同治','館內 1:75 歷史模型'],['1945 年後','多次整修與使用變遷']],
+    quick: '這一頁怎麼看',
+    quickItems: ['先從模型正面辨認中軸線與入口', '對照清初與清末兩張建築配置圖', '再看 1960—1980 年代的整修改建紀錄'],
+    modelEyebrow: '現場實拍 · 建築模型',
+    modelTitle: '一眼看懂清末總兵署的整體格局',
+    modelLead: '展櫃中的 1:75 模型重現道光、同治年間的總兵署建築群。紅瓦屋頂、南側入口、左右房舍與庭院彼此相接，讓原本散在不同廳舍的官署功能，第一次能從同一個視角串起來。',
+    modelCaption: '清金門鎮總兵署館內展出的道光、同治年間建築模型（比例 1:75）；模型呈現歷史配置，與今日經整修的現場建築可相互對照。',
+    readTitle: '讀模型的四個重點',
+    readCards: [
+      ['01','看中軸','先找正面入口、頭門、甬道與大堂。中軸清楚，才能理解官署的公務與禮制秩序。'],
+      ['02','看左右','從中央往左右看，可分辨科房、廂房、將裨廳與其他附屬空間如何圍繞核心布置。'],
+      ['03','看前後','入口一帶較接近公開辦公與接待空間；往內延伸，則逐步進入內署與起居空間。'],
+      ['04','看庭院','模型的樹木、空地與園亭提醒我們：官署也是一個有動線、採光與日常生活的複合建築群。'],
+    ],
+    earlyEyebrow: '清初 · 1682—1763',
+    earlyTitle: '清初格局：從許獬故宅走向軍政官署',
+    earlyParagraphs: [
+      '總兵署所在之處原與明代文人許獬的「叢青軒」有關。清康熙二十一年（1682），總兵陳龍將官署移建至後浦，形成後來金門鎮總兵署的核心。這裡不僅承擔軍事指揮，也與後浦城鎮的治理密切相連。',
+      '館內「清初總兵署之建築沿革」展板引用乾隆二十八年（1763）的《泉州府志》格局記述：中設正堂與儀門，南面有轅門，前後連接廳堂與內署，左右分設鼓吹亭、將裨官廳、東花廳與西園幕廳等空間。',
+      '看這張圖時，可先沿著圖中的入口向內找到正堂，再看左右兩側的廳舍和院落。比起單看建築外觀，這個順序更容易理解「前部辦公、內部議事與生活」的空間層次。',
+    ],
+    earlyCaption: '館內「清初總兵署之建築沿革」展板實拍：以鳥瞰圖呈現早期官署入口、正堂、內署及東西兩側的房舍配置。',
+    lateEyebrow: '清末 · 道光與同治年間',
+    lateTitle: '清末擴建：東西科房、廳舍與園亭連成完整官署',
+    lateParagraphs: [
+      '清代歷經乾隆、嘉慶、道光等時期，總兵署逐漸擴大，正堂兩旁增設東室與西室；兩側科房處理吏、戶、禮、兵、刑、工等不同業務。官署周邊也加入防汛廳、園亭、接待與附屬房舍。',
+      '你提供的清末展板把大堂、西室、西科房、東室、東科房、東花廳群房、西園幕廳、嘯月軒與棠花閣等名稱標在同一張圖上。對照模型，可辨認各個院落如何在同一片基地中分區運作。',
+      '值得留意的是，模型呈現的是歷史研究整理的官署格局；今天的古蹟建築則經過不同時期的使用、修繕與復原。兩者一起看，正好能認識「歷史布局」與「現存空間」之間的關係。',
+    ],
+    lateCaption: '「清末總兵署之建築沿革」展板：大堂、東西科房、東花廳群房、西園幕廳等房舍在圖中一目了然。',
+    spacesTitle: '這些房舍以前做什麼？',
+    spaces: [
+      ['大堂','官署公開議事與處理軍政事務的核心，也是參觀中最容易辨識的中軸主廳。'],
+      ['東室、西室','與大堂相連的兩側空間；史料記載東室與餉庫相關，西室則曾收藏王命、書籍。'],
+      ['東西科房','沿廊道分布的辦事房舍，對應文書、軍務與不同科別的日常運作。'],
+      ['內署、內宅','由公開廳堂往內延伸的議事與生活區，呈現「前衙後宅」的空間特色。'],
+      ['園亭與附屬房舍','東花廳、西園幕廳、嘯月軒與棠花閣等名稱，讓總兵署的生活與接待面貌更完整。'],
+    ],
+    modernEyebrow: '民國時期 · 建築的再使用',
+    modernTitle: '1945 年以後：三次較大規模的整修改建',
+    modernIntro: '館內「總兵署建築歷史」展板把戰後的三個重要階段依序列出。這些改建留下時代使用需求，也解釋了為何現場部分構造與早期圖說不同。',
+    modernEvents: [
+      ['1965—1967','東西廂房調整','因使用需求進行廂房改建，局部外觀與地坪也產生變化。'],
+      ['1968—1969','頭門改建','入口建築進行調整，是戰後官署外觀的一次明顯變化。'],
+      ['1985—1986','大堂整修','大堂再次改建；展板記錄了新材料與原有形貌之間的協調考量。'],
+    ],
+    modernAfter: '國家文化資產資料進一步指出，今日的主要中軸仍可辨識頭門、甬道、大堂、穿堂、內署與內宅；其中部分構造經近代改建，內署仍保有清同治、光緒年間的木構特徵。',
+    modernCaption: '館內「總兵署建築歷史」掛圖實拍：說明 1682 年創建後的增修，以及 1945 年以後的幾次重要改建。',
+    photosTitle: '這批實拍圖，帶你對照模型與展板',
+    photosIntro: '同一座官署，用模型、早期配置圖、清末平面圖和修繕記錄四種角度來看，會比只看單張照片更清楚。',
+    photoCaptions: ['模型正面：入口與左右建築群的關係','模型俯視：從高處看中軸和庭院','清末配置圖：標出東西科房與園亭','清末展板另一角度：房舍名稱與布局','建築歷史展板：戰後修繕階段','清初配置圖：1763 年文獻所見官署格局'],
+    visitTitle: '到現場可以這樣安排',
+    visitSteps: [
+      ['先看展板','先找到「清初總兵署之建築沿革」與「清末總兵署之建築沿革」兩幅圖，掌握時間順序。'],
+      ['再看模型','從正面與側面看 1:75 比例模型，記下大堂與兩側科房的位置。'],
+      ['走回真實空間','沿頭門、甬道、大堂、穿堂與內署走一遍，對照模型中的空間層次。'],
+      ['接上歷史參觀','有時間再看兵器、戰船和總兵生活展示，把建築和金門海防連結起來。'],
+    ],
+    linksTitle: '繼續探索金門總兵署',
+    links: [['完整歷史沿革','/history/','從許獬與叢青軒開始看'],['署內空間介紹','/inside/','逐室認識大堂、科房與內宅'],['室內地圖','/map/','依照現場動線尋找展區'],['深度參觀路線','/routes/90-minute/','以 90 分鐘串起文史與建築']],
+    sourceTitle: '建築資料與參考',
+    sources: [['文化部國家文化資產網','https://nchdb.boch.gov.tw/assets/overview/monument/19911123000008'],['國史館臺灣文獻館・金門鎮總兵署','https://www.th.gov.tw/Epaper_Content/238/7124/'],['館內實拍照片（模型與展板）','#field-gallery']],
+  },
+  'zh-Hans': {
+    eyebrow: '实拍古迹专题 · 建筑沿革',
+    title: '清金门镇总兵署建筑历史：从清初格局到清末官署模型',
+    intro: '从一座 1:75 的官署模型开始，看清头门、大堂、东西科房、内署与庭院的位置；再结合馆内历史图说，了解清初、清末和近现代的建筑变化。',
+    seo: '清金门镇总兵署建筑沿革详解：清初布局、道光同治年间的 1:75 官署模型、清末东西科房及内署空间，以及 1945 年以后的整修改建。附馆内实拍模型与历史展板。',
+    facts: [['1682 年','陈龙改建后浦官署'],['1763 年','早期格局的文献图说'],['道光·同治','馆内 1:75 历史模型'],['1945 年后','多次整修与使用变迁']],
+    quick:'这篇怎么读',quickItems:['先从模型正面辨认中轴线与入口','对照清初与清末两张建筑配置图','再看 1960—1980 年代的整修改建记录'],
+    modelEyebrow:'现场实拍 · 建筑模型',modelTitle:'一眼看懂清末总兵署的整体格局',
+    modelLead:'展柜中的 1:75 模型重现道光、同治年间的总兵署建筑群。红瓦屋顶、南侧入口、左右房舍与庭院相互连接，让原本分布在不同厅舍的官署功能，能从同一个视角看明白。',
+    modelCaption:'清金门镇总兵署馆内展示的道光、同治年间建筑模型（比例 1:75）；模型呈现历史布局，可与今天的修缮建筑相互对照。',
+    readTitle:'读模型的四个重点',
+    readCards:[
+      ['01','看中轴','先找正面入口、头门、甬道与大堂。中轴明确，才能理解官署的办公与礼制秩序。'],
+      ['02','看左右','从中央往两侧看，辨认科房、厢房、将裨厅与其他附属空间。'],
+      ['03','看前后','入口更接近公开办公与接待区域；往内延伸，逐步进入内署和起居空间。'],
+      ['04','看庭院','模型中的树木、空地与园亭体现了官署的动线、采光和日常生活空间。']
+    ],
+    earlyEyebrow:'清初 · 1682—1763',earlyTitle:'清初格局：从许獬故宅走向军政官署',
+    earlyParagraphs:[
+      '总兵署所在地与明代文人许獬的“丛青轩”有关。康熙二十一年（1682），总兵陈龙将官署移建至后浦，逐步形成后来的金门镇总兵署。',
+      '馆内“清初总兵署之建筑沿革”展板引用乾隆二十八年（1763）的《泉州府志》格局记述：中设正堂与仪门，南面有辕门，前后连接厅堂与内署，左右设鼓吹亭、将裨官厅、东花厅与西园幕厅等空间。',
+      '建议顺着图中的入口先找到正堂，再观察两侧厅舍与院落。这样比只看外观更容易理解“前部办公、内部议事与生活”的空间层次。'
+    ],
+    earlyCaption:'馆内“清初总兵署之建筑沿革”展板：鸟瞰图呈现早期官署入口、正堂、内署与东西房舍。',
+    lateEyebrow:'清末 · 道光与同治年间',lateTitle:'清末扩建：东西科房、厅舍与园亭构成完整官署',
+    lateParagraphs:[
+      '乾隆、嘉庆、道光等时期，官署逐渐扩展，正堂两侧增设东室与西室；沿廊道分布的科房处理吏、户、礼、兵、刑、工等公务，也逐步形成更多接待和附属空间。',
+      '这组实拍展板标注了大堂、西室、西科房、东室、东科房、东花厅群房、西园幕厅、啸月轩和棠花阁等位置。对照模型便能看懂各个院落怎样协同运作。',
+      '模型重现的是历史时期的研究复原布局；今天的古迹建筑经过多次使用与修整。把两者放在一起比较，更能理解空间如何延续。'
+    ],
+    lateCaption:'“清末总兵署之建筑沿革”展板：标出大堂、东西科房及园亭等空间。',
+    spacesTitle:'这些房舍过去做什么？',
+    spaces:[['大堂','官署公开议事与处理军政事务的中心。'],['东室、西室','大堂两侧房间，史料记载东室与饷库相关，西室保存王命和书籍。'],['东西科房','沿廊道布置的办公房舍，处理不同科别的文书和事务。'],['内署、内宅','从公开厅堂进入议事与生活区域，呈现“前衙后宅”的特点。'],['园亭与附属房舍','东花厅、西园幕厅、啸月轩、棠花阁等组成更丰富的接待与生活空间。']],
+    modernEyebrow:'民国时期 · 建筑再使用',modernTitle:'1945 年以后：三个重要的整修改建阶段',
+    modernIntro:'馆内“总兵署建筑历史”展板列出战后数次较大的改建，既反映当时的使用需求，也解释部分现存构造与早期图说的差别。',
+    modernEvents:[['1965—1967','东西厢房调整','因使用需求改建厢房，局部外观与地坪也发生变化。'],['1968—1969','头门改建','入口建筑调整，是战后官署外观的一次重要变化。'],['1985—1986','大堂整修','大堂再次改建，展板也记录了新材料与原有形貌之间的协调考虑。']],
+    modernAfter:'文化资产资料显示，今天仍能沿中轴辨认头门、甬道、大堂、穿堂、内署与内宅；部分构造经过近代改建，内署还保留清同治、光绪时期的木构特色。',
+    modernCaption:'馆内“总兵署建筑历史”挂图：介绍创建后增修及 1945 年后的改建过程。',
+    photosTitle:'实拍图集：从模型走进历史',photosIntro:'把建筑模型、早期配置图、清末平面图和修缮记录放在一起看，更容易辨认总兵署的历史层次。',
+    photoCaptions:['模型正面：入口与左右建筑群','模型俯视：中轴和庭院','清末配置图：东西科房与园亭','清末展板另一角度：房舍名称与布局','建筑历史展板：战后修缮阶段','清初配置图：1763 年文献所见官署格局'],
+    visitTitle:'到现场这样安排',visitSteps:[['先看展板','先找清初与清末建筑沿革图，建立时间顺序。'],['再看模型','从正面与侧面看 1:75 模型，记下大堂与科房的位置。'],['走回建筑','沿头门、甬道、大堂、穿堂和内署参观，和图中的空间逐一对照。'],['继续看展览','再到兵器、战船和生活展示区，把建筑与金门海防联系起来。']],
+    linksTitle:'继续探索金门总兵署',
+    links:[['完整历史沿革','/history/','从许獬与丛青轩开始'],['署内空间介绍','/inside/','认识大堂、科房与内宅'],['室内地图','/map/','按现场路线查找展区'],['深度参观路线','/routes/90-minute/','90分钟串联建筑与历史']],
+    sourceTitle:'建筑资料与参考',
+    sources:[['文化部国家文化资产网','https://nchdb.boch.gov.tw/assets/overview/monument/19911123000008'],['国史馆台湾文献馆・金门镇总兵署','https://www.th.gov.tw/Epaper_Content/238/7124/'],['馆内实拍照片（模型与展板）','#field-gallery']],
+  },
+  en: {
+    eyebrow:'On-site photography · Architecture',title:'Kinmen Military Headquarters: Architectural History and Qing-era Scale Model',
+    intro:'A 1:75 scale model makes the old compound easy to understand. Start with the entrance, main hall, east and west offices, then follow the exhibit panels through its early Qing layout, later expansion and post-1945 changes.',
+    seo:'Explore the architectural evolution of Kinmen Military Headquarters, including the 1:75 model of the Daoguang and Tongzhi-era complex, its early Qing plan, late Qing halls and postwar alterations. Includes original on-site exhibition photographs.',
+    facts:[['1682','Chen Long established the Houpu headquarters'],['1763','Early layout described in historical records'],['Daoguang–Tongzhi','1:75 historical scale model'],['After 1945','Renovations and new uses']],
+    quick:'How to explore this guide',quickItems:['Begin with the model’s front gate and central axis','Compare the early and late Qing illustrated plans','Follow the postwar changes from the 1960s through the 1980s'],
+    modelEyebrow:'Photographed on site · Scale model',modelTitle:'See the whole late-Qing compound in one view',
+    modelLead:'The museum’s 1:75 scale model reconstructs the headquarters during the Daoguang and Tongzhi reigns. Tiled roofs, the southern entrance, paired wings and inner courtyards reveal how the complex functioned as a connected administrative and residential site.',
+    modelCaption:'On-site photograph of the museum’s 1:75 scale model of the headquarters during the Daoguang and Tongzhi reigns; the reconstruction shows a historical arrangement rather than the building exactly as it stands today.',
+    readTitle:'Four ways to read the model',
+    readCards:[['01','Follow the axis','Locate the entrance, front gate, central passage and main hall to understand the formal layout.'],['02','Compare both sides','The rooms along the east and west wings supported different administrative and service roles.'],['03','Move from front to rear','Public official functions led deeper into offices, private quarters and residential spaces.'],['04','Notice the courtyards','Trees, open space and pavilions show that the compound also accommodated everyday life.']],
+    earlyEyebrow:'Early Qing · 1682–1763',earlyTitle:'An official compound grows from Xu Xie’s former residence',
+    earlyParagraphs:[
+      'The headquarters stood on land associated with Congqing Xuan, once the residence of Ming scholar Xu Xie. In 1682, General Chen Long moved the military headquarters to Houpu and converted the site into the administrative complex that would shape the town.',
+      'The early-Qing exhibit draws on an account recorded in the 1763 Quanzhou prefectural gazetteer. It describes a main hall and ceremonial gate, a southern entrance, inner offices and additional halls to the east and west.',
+      'Follow the illustrated entrance toward the main hall, then compare the side rooms and enclosed courtyards. This approach helps reveal how public administration, meetings and residential life occupied different parts of the same site.'
+    ],
+    earlyCaption:'On-site photograph of the “Early Qing architectural evolution” panel, with a bird’s-eye plan of entrances, the main hall, inner offices and side buildings.',
+    lateEyebrow:'Late Qing · Daoguang and Tongzhi',lateTitle:'A larger complex of halls, offices, gardens and pavilions',
+    lateParagraphs:[
+      'Across the Qianlong, Jiaqing and Daoguang reigns, the compound expanded. East and west chambers flanked the main hall, while administrative offices along the corridors handled different official duties.',
+      'The photographed late-Qing exhibit labels the Main Hall, West Chamber, West Offices, East Chamber, East Offices, Eastern Reception Rooms, West Garden and Staff’s Office, Xiao Yue Xuan and Tang Hua Ge. Together with the model, the plan shows their arrangement across the compound.',
+      'The scale model is a historical reconstruction; the buildings encountered on a visit have also undergone later repairs and adaptations. Comparing the two makes the site’s continuity especially interesting.'
+    ],
+    lateCaption:'The late-Qing architectural evolution panel identifies the main hall, side chambers, office wings, reception halls and garden spaces.',
+    spacesTitle:'What were these spaces used for?',
+    spaces:[['Main Hall','The central hall for formal administrative and military matters.'],['East and West Chambers','Historical records associate the east chamber with stored military funds and the west chamber with decrees and books.'],['East and West Offices','Rooms along the corridors supported clerical and departmental work.'],['Inner Office and Residence','A progression from the public front halls to meeting and residential areas.'],['Gardens and pavilions','Reception rooms and landscaped corners enriched the complex beyond its formal offices.']],
+    modernEyebrow:'Republican era · Adaptive use',modernTitle:'Three major rounds of renovation after 1945',
+    modernIntro:'A museum history panel identifies the major postwar building works. They reflect changing practical needs and explain why some present-day elements differ from the early plans.',
+    modernEvents:[['1965–1967','East and west wings','The side rooms were adapted for changing use, altering parts of the floors and external appearance.'],['1968–1969','Front gate','Changes to the entrance became an important visible part of the postwar reconstruction.'],['1985–1986','Main hall','Further work affected the main hall, balancing newer materials with the familiar architectural appearance.']],
+    modernAfter:'National heritage records confirm that the present central sequence can still be read as front gate, passage, main hall, connecting hall, inner office and residence. Parts were rebuilt in modern materials, while the inner office retains timber features associated with the later Qing period.',
+    modernCaption:'On-site photograph of the exhibition banner charting the headquarters’ architectural history and key post-1945 renovation phases.',
+    photosTitle:'Photo gallery: compare the model and historical panels',photosIntro:'Together, the model, early-Qing drawing, late-Qing plan and renovation history help reveal how the site changed over the centuries.',
+    photoCaptions:['Front view: entrance and the two wings','Elevated view: central axis and courtyards','Late-Qing plan: departments and pavilions','Second view of the late-Qing panel','Exhibit banner: postwar building changes','Early-Qing plan: the layout described in 1763'],
+    visitTitle:'How to explore the displays in person',
+    visitSteps:[['Begin with the panels','Compare the early- and late-Qing diagrams to establish the timeline.'],['Study the model','Look from the front and side to identify the main hall and office wings.'],['Explore the real halls','Walk from the front gate through the main hall and connecting spaces toward the inner office.'],['Continue through the exhibits','Relate the architecture to the weapons, warships and daily-life displays.']],
+    linksTitle:'Keep exploring the headquarters',
+    links:[['Complete site history','/history/','From Xu Xie and Congqing Xuan onwards'],['Rooms and interiors','/inside/','Explore the main hall, offices and residence'],['Interior visitor map','/map/','Find exhibits along the route'],['90-minute heritage walk','/routes/90-minute/','Connect architecture and history']],
+    sourceTitle:'Historical and architectural references',
+    sources:[['National Cultural Heritage Database','https://nchdb.boch.gov.tw/assets/overview/monument/19911123000008'],['Taiwan Historica: Kinmen Military Headquarters','https://www.th.gov.tw/Epaper_Content/238/7124/'],['Original photographs of the museum exhibits','#field-gallery']],
+  },
+} as const;
+
+const c = texts[locale];
+const gallery = [
+  { src:'history-model-front.webp', wide:true },
+  { src:'history-model-overview.webp', wide:true },
+  { src:'history-late-qing-panel-a.webp', wide:true },
+  { src:'history-late-qing-panel-b.webp', wide:true },
+  { src:'history-building-timeline.webp', wide:false },
+  { src:'history-early-qing-panel.webp', wide:false },
+];
+---
+<Layout title={c.title} description={c.seo} active="/history/" pageType="Article">
+  <PageHeader eyebrow={c.eyebrow} crumb={c.title} title={c.title} intro={c.intro}>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="#model">{en?'See the model':cn?'看建筑模型':'看建築模型'} ↓</a>
+      <a class="btn btn-secondary" href="#field-gallery">{en?'View on-site photos':cn?'看实拍照片':'看實拍照片'} ↓</a>
+    </div>
+  </PageHeader>
+
+  <div class="container-page py-12">
+    <section class="grid gap-5 md:grid-cols-4" aria-label={en?'Historical timeline':cn?'历史时间线':'歷史時間軸'}>
+      {c.facts.map(([value,label])=><div class="card p-5"><div class="font-serif text-xl font-bold text-[var(--color-brick)]">{value}</div><p class="mt-2 text-sm leading-6 text-[var(--color-wood-soft)]">{label}</p></div>)}
+    </section>
+
+    <section class="mt-12 rounded-2xl bg-[var(--color-paper-deep)] p-6 sm:p-8">
+      <h2 class="font-serif text-2xl font-bold text-[var(--color-ink)]">{c.quick}</h2>
+      <ol class="mt-4 grid gap-3 md:grid-cols-3">{c.quickItems.map((text,index)=><li class="flex gap-3 rounded-xl bg-white p-4 text-sm leading-7"><span class="font-bold text-[var(--color-brick)]">0{index+1}</span><span>{text}</span></li>)}</ol>
+    </section>
+
+    <section id="model" class="mt-16 scroll-mt-24">
+      <p class="eyebrow">{c.modelEyebrow}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{c.modelTitle}</h2>
+      <p class="mt-4 max-w-4xl leading-8 text-[var(--color-wood-soft)]">{c.modelLead}</p>
+      <figure class="mt-8 overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+        <ResponsiveImage src="history-model-front.webp" alt={c.photoCaptions[0]} class="aspect-video w-full object-contain bg-[var(--color-paper-deep)]" maxWidth={1300} />
+        <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{c.modelCaption}</figcaption>
+      </figure>
+      <h3 class="mt-10 font-serif text-2xl font-bold text-[var(--color-ink)]">{c.readTitle}</h3>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">{c.readCards.map(([num,title,detail])=><article class="card"><span class="text-sm font-semibold text-[var(--color-brick)]">{num}</span><h4 class="mt-2 font-serif text-xl font-bold">{title}</h4><p class="mt-3 text-sm leading-7">{detail}</p></article>)}</div>
+    </section>
+
+    <section id="early-qing" class="mt-20 scroll-mt-24 grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-start">
+      <div>
+        <p class="eyebrow">{c.earlyEyebrow}</p>
+        <h2 class="mt-2 font-serif text-3xl font-bold">{c.earlyTitle}</h2>
+        {c.earlyParagraphs.map(text=><p class="mt-5 leading-8 text-[var(--color-wood-soft)]">{text}</p>)}
+      </div>
+      <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+        <ResponsiveImage src="history-early-qing-panel.webp" alt={c.earlyCaption} class="w-full object-contain" maxWidth={900} sizes="(min-width:1024px) 44vw, 100vw" />
+        <figcaption class="px-5 pb-5 pt-3 text-sm leading-7 text-[var(--color-wood-soft)]">{c.earlyCaption}</figcaption>
+      </figure>
+    </section>
+
+    <section id="late-qing" class="mt-20 scroll-mt-24">
+      <p class="eyebrow">{c.lateEyebrow}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold">{c.lateTitle}</h2>
+      <div class="mt-6 grid gap-8 lg:grid-cols-[0.95fr_1fr] lg:items-start">
+        <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <ResponsiveImage src="history-late-qing-panel-b.webp" alt={c.lateCaption} class="w-full object-contain" maxWidth={980}/>
+          <figcaption class="px-5 pb-5 pt-3 text-sm leading-7 text-[var(--color-wood-soft)]">{c.lateCaption}</figcaption>
+        </figure>
+        <div>{c.lateParagraphs.map(text=><p class="mb-5 leading-8 text-[var(--color-wood-soft)]">{text}</p>)}</div>
+      </div>
+      <h3 class="mt-10 font-serif text-2xl font-bold">{c.spacesTitle}</h3>
+      <div class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{c.spaces.map(([name,desc])=><article class="rounded-xl border border-[var(--color-slate-line)] bg-white p-5"><h4 class="font-serif text-lg font-bold text-[var(--color-ink)]">{name}</h4><p class="mt-2 text-sm leading-7">{desc}</p></article>)}</div>
+    </section>
+
+    <section id="postwar" class="mt-20 scroll-mt-24">
+      <p class="eyebrow">{c.modernEyebrow}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold">{c.modernTitle}</h2>
+      <p class="mt-4 max-w-4xl leading-8">{c.modernIntro}</p>
+      <div class="mt-7 grid gap-8 lg:grid-cols-2">
+        <div class="space-y-4">{c.modernEvents.map(([year,title,desc])=><div class="rounded-2xl bg-[var(--color-paper-deep)] p-5"><span class="text-sm font-bold text-[var(--color-brick)]">{year}</span><h3 class="mt-2 font-serif text-xl font-bold">{title}</h3><p class="mt-2 text-sm leading-7">{desc}</p></div>)}</div>
+        <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <ResponsiveImage src="history-building-timeline.webp" alt={c.modernCaption} class="w-full object-contain" maxWidth={900}/>
+          <figcaption class="px-5 pb-5 pt-3 text-sm leading-7">{c.modernCaption}</figcaption>
+        </figure>
+      </div>
+      <p class="mt-7 max-w-4xl leading-8 text-[var(--color-wood-soft)]">{c.modernAfter}</p>
+    </section>
+
+    <section id="field-gallery" class="mt-20 scroll-mt-24">
+      <p class="eyebrow">{en?'Museum photography':cn?'现场实拍':'現場實拍'}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold">{c.photosTitle}</h2>
+      <p class="mt-4 max-w-3xl leading-8 text-[var(--color-wood-soft)]">{c.photosIntro}</p>
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {gallery.map((photo,i)=><figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <ResponsiveImage src={photo.src} alt={c.photoCaptions[i]} class:list={[photo.wide?'aspect-[4/3]':'aspect-[3/4]','w-full object-contain bg-[var(--color-paper-deep)]']} maxWidth={780} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"/>
+          <figcaption class="p-4 text-sm leading-7">{c.photoCaptions[i]}</figcaption>
+        </figure>)}
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold">{c.visitTitle}</h2>
+      <div class="mt-7 grid gap-4 md:grid-cols-2">{c.visitSteps.map(([title,desc],i)=><article class="card flex gap-4"><div class="grid h-9 w-9 shrink-0 place-items-center rounded-full step-num text-sm font-bold">{i+1}</div><div><h3 class="font-serif text-xl font-bold">{title}</h3><p class="mt-2 text-sm leading-7">{desc}</p></div></article>)}</div>
+      <a href={attraction.googleMapsUrl} target="_blank" rel="noopener" class="btn btn-primary mt-7">{en?'Get directions':cn?'导航到总兵署':'導航到總兵署'} ↗</a>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold">{c.linksTitle}</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">{c.links.map(([title,path,detail])=><a href={lp(path)} class="card group"><h3 class="font-serif text-xl font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brick)]">{title} →</h3><p class="mt-2 text-sm leading-7">{detail}</p></a>)}</div>
+    </section>
+
+    <section class="mt-16 border-t border-[var(--color-slate-line)] pt-8">
+      <h2 class="font-serif text-xl font-bold">{c.sourceTitle}</h2>
+      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">{c.sources.map(([title,url])=><a class="text-sm text-[var(--color-brick)] underline underline-offset-4 hover:text-[var(--color-ink)]" href={url} {...(url.startsWith('http')?{target:'_blank',rel:'noopener noreferrer'}:{})}>{title} ↗</a>)}</div>
+    </section>
+  </div>
+</Layout>
