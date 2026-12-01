@@ -41,6 +41,7 @@ export const translatedPaths = [
   '/inside/',
   '/inside/entrance-main-hall/',
   '/inside/inner-office-mingjian/',
+  '/inside/officer-uniforms-exams/',
   '/inside/official-documents/',
   '/inside/dungeon/',
   '/houpu-night-walk/',
