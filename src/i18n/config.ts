@@ -78,8 +78,8 @@ export const localeUi = {
     language: '語言',
     currentLanguage: '繁體中文',
     more: '更多',
-    independentNotice: '本站為獨立遊客指南，與金門縣政府、景點管理單位及官方觀光機構無隸屬關係。開放時間和活動可能臨時調整，出發前請再次確認最新公告。',
-    copyright: '獨立遊客指南（非官方網站）。景點照片依 CC 授權署名使用。',
+    independentNotice: '從歷史建築、展間看點到後浦夜遊，陪你安排一趟自在的金城文化散步。',
+    copyright: '版權所有。獨立旅遊資訊指南，與景點管理單位無關。',
     nav: [
       ['參觀與路線', '/visit/'], ['室內地圖', '/map/'], ['必看重點', '/highlights/'],
       ['歷史沿革', '/history/'], ['訪客服務', '/services/'], ['交通', '/transport/'], ['周邊順遊', '/nearby/'],
@@ -107,8 +107,8 @@ export const localeUi = {
     language: '语言',
     currentLanguage: '简体中文',
     more: '更多',
-    independentNotice: '本站为独立游客指南，与金门县政府、景点管理单位及官方观光机构无隶属关系。开放时间和活动可能临时调整，出发前请再次确认最新公告。',
-    copyright: '独立游客指南（非官方网站）。景点照片依 CC 授权署名使用。',
+    independentNotice: '从历史建筑、展厅看点到后浦夜游，陪你安排一趟轻松的金城文化之旅。',
+    copyright: '版权所有。独立旅游信息指南，与景点管理单位无关。',
     nav: [['参观与路线', '/visit/'], ['室内地图', '/map/'], ['必看重点', '/highlights/'], ['历史沿革', '/history/'], ['访客服务', '/services/'], ['交通', '/transport/'], ['周边顺游', '/nearby/'], ['后浦夜游', '/houpu-night-walk/']],
     footerNav: [['参观信息', '/visit/'], ['三条路线', '/visit/#routes'], ['访客服务', '/services/'], ['室内地图', '/map/'], ['后浦夜游', '/houpu-night-walk/']],
     bottomNav: [
@@ -133,8 +133,8 @@ export const localeUi = {
     language: 'Language',
     currentLanguage: 'English',
     more: 'More',
-    independentNotice: 'This is an independent visitor guide with no affiliation to the Kinmen County Government or the attraction operator. Hours and activities may change; check official notices before departure.',
-    copyright: 'Independent visitor guide, not an official website. Attraction photos are used under their respective Creative Commons licences.',
+    independentNotice: 'Discover the halls, heritage stories and Houpu evening walk, with practical ideas for exploring Jincheng.',
+    copyright: 'All rights reserved. Independent travel guide, not affiliated with the attraction operator.',
     nav: [['Plan your visit', '/visit/'], ['Map', '/map/'], ['Highlights', '/highlights/'], ['History', '/history/'], ['Visitor services', '/services/'], ['Getting here', '/transport/'], ['Nearby', '/nearby/'], ['Night tour', '/houpu-night-walk/']],
     footerNav: [['Visit information', '/visit/'], ['Timed routes', '/visit/#routes'], ['Visitor services', '/services/'], ['Map', '/map/'], ['Night tour', '/houpu-night-walk/']],
     bottomNav: [
