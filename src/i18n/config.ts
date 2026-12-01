@@ -78,7 +78,6 @@ export const localeUi = {
     language: '語言',
     currentLanguage: '繁體中文',
     more: '更多',
-    independentNotice: '本站為獨立旅遊資訊指南，與景點管理單位無隸屬關係。',
     copyright: '清金門鎮總兵署 · 保留所有權利。',
     nav: [
       ['參觀與路線', '/visit/'], ['室內地圖', '/map/'], ['必看重點', '/highlights/'],
@@ -107,7 +106,6 @@ export const localeUi = {
     language: '语言',
     currentLanguage: '简体中文',
     more: '更多',
-    independentNotice: '本站为独立旅游资讯指南，与景点管理单位无隶属关系。',
     copyright: '清金门镇总兵署 · 保留所有权利。',
     nav: [['参观与路线', '/visit/'], ['室内地图', '/map/'], ['必看重点', '/highlights/'], ['历史沿革', '/history/'], ['访客服务', '/services/'], ['交通', '/transport/'], ['周边顺游', '/nearby/'], ['后浦夜游', '/houpu-night-walk/']],
     footerNav: [['参观信息', '/visit/'], ['三条路线', '/visit/#routes'], ['访客服务', '/services/'], ['室内地图', '/map/'], ['后浦夜游', '/houpu-night-walk/']],
@@ -133,7 +131,6 @@ export const localeUi = {
     language: 'Language',
     currentLanguage: 'English',
     more: 'More',
-    independentNotice: 'An independent visitor guide, not operated by the attraction management.',
     copyright: 'Kinmen Military Headquarters · All rights reserved.',
     nav: [['Plan your visit', '/visit/'], ['Map', '/map/'], ['Highlights', '/highlights/'], ['History', '/history/'], ['Visitor services', '/services/'], ['Getting here', '/transport/'], ['Nearby', '/nearby/'], ['Night tour', '/houpu-night-walk/']],
     footerNav: [['Visit information', '/visit/'], ['Timed routes', '/visit/#routes'], ['Visitor services', '/services/'], ['Map', '/map/'], ['Night tour', '/houpu-night-walk/']],
