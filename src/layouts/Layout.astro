@@ -3,7 +3,6 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import defaultSocialImage from '../assets/images/hero-exterior.jpg';
-import SourcesSection from '../components/SourcesSection.astro';
 import { site, attraction, googleRating } from '../data/site';
 import {
   getLanguageAlternates,
@@ -347,8 +346,6 @@ const jsonLd = {
       <slot />
     </main>
 
-    <SourcesSection />
-
     <!-- 頁尾 -->
     <footer class="mt-20 border-t border-[var(--color-slate-line)] bg-[var(--color-paper-deep)]">
       <div class="container-page py-12">
@@ -373,7 +370,13 @@ const jsonLd = {
           </div>
         </div>
         <div class="mt-10 border-t border-[var(--color-slate-line)] pt-6 text-xs text-[var(--color-slate)]">
-          © 2026 {site.domain} · {ui.copyright}
+          © 2026 {ui.copyright}
+          <span class="ml-3 inline-flex flex-wrap gap-x-3 gap-y-1">
+            <a href={localizedPath(locale, '/about/')} class="hover:text-[var(--color-brick)]">{locale === 'en' ? 'About' : locale === 'zh-Hans' ? '关于本站' : '關於本站'}</a>
+            <a href={localizedPath(locale, '/sources/')} class="hover:text-[var(--color-brick)]">{locale === 'en' ? 'Sources' : locale === 'zh-Hans' ? '资料来源' : '資料來源'}</a>
+            <a href={localizedPath(locale, '/credits/')} class="hover:text-[var(--color-brick)]">{locale === 'en' ? 'Photo credits' : locale === 'zh-Hans' ? '照片来源' : '照片來源'}</a>
+            <a href={localizedPath(locale, '/corrections/')} class="hover:text-[var(--color-brick)]">{locale === 'en' ? 'Corrections' : locale === 'zh-Hans' ? '资料勘误' : '資料勘誤'}</a>
+          </span>
         </div>
       </div>
     </footer>
