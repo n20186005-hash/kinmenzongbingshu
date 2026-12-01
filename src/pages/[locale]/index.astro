@@ -24,12 +24,12 @@ const content = getLocalizedContent(locale);
 const href = (path: string) => localizedPath(locale as Locale, path);
 const en = locale === 'en';
 const copy = en ? {
-  title: 'Home', eyebrow: 'Independent Visitor Guide', heroTitle: 'Kinmen Military Headquarters\nVisitor Guide',
+  title: 'Home', eyebrow: 'Jincheng heritage guide', heroTitle: 'Kinmen Military Headquarters\nVisitor Guide',
   heroIntro: 'Kinmen Military Headquarters of the Qing Dynasty (Wujiang Xinzhuang) is the landmark Qing government compound in Jincheng Township, Kinmen County. Opening hours, free admission, an indoor map and the Houpu night tour — allow 30–60 minutes for a typical visit in central Jincheng.',
-  navigate: 'Directions to the headquarters', today: 'Today’s visitor information', nightLink: 'Houpu night tour', factsNote: 'Hours and activities may change because of maintenance, weather or events. Check current official notices before departure.',
+  navigate: 'Directions to the headquarters', today: 'Today’s visitor information', nightLink: 'Houpu night tour', factsNote: 'For the free Houpu evening walk, register at the visitor service centre before 19:30 and meet in the headquarters courtyard.',
   worthEyebrow: 'Is it worth visiting?', worthTitle: 'A Qing government compound you can walk through',
   suitable: 'Best suited to', suitableItems: ['Travellers interested in Kinmen history and coastal defence','Visitors who enjoy historic architecture and cultural spaces','Families or older visitors who prefer a compact, largely level route','Independent travellers planning a half-day walk in Jincheng'],
-  less: 'May feel less rewarding for', lessItems: ['Visitors interested only in viral photo spots','Anyone with no interest in history or exhibitions','Travellers expecting a large interactive or multimedia attraction'],
+  less: 'Match the visit to your interests', lessItems: ['Love photography? Start with the gate, courtyard and old kapok tree.','Short on time? Take the 20-minute highlights route.','Prefer interactive experiences? Explore the ship models, then join the Houpu night walk.'],
   advice: 'Our recommendation', adviceText: 'It is worth making time for, especially because Mofan Street, the City God Temple and Qiu Liang-gong’s memorial arch are nearby. It is the most useful starting point for exploring Houpu on foot and can lead into the 19:30 night tour.',
   timeEyebrow: 'How much time do you have?', timeTitle: 'Choose the route that fits your schedule', minutes: 'min', viewRoute: 'View route',
   highlightEyebrow: 'Five things not to miss', highlightTitle: 'What to focus on inside', openMap: 'Open the interactive map', mapMeta: 'See all nine stops and the complete visitor flow',
@@ -41,10 +41,10 @@ const copy = en ? {
 } : {
   title: '首页', eyebrow: 'Kinmen Zong Bing Shu', heroTitle: '清金门镇总兵署\n游客指南',
   heroIntro: '清金门镇总兵署（浯江新庄）位于金门县金城镇后浦核心区，是金城最核心的清代官署地标。开放时间、门票、参观地图与后浦夜游安排，免费参观，普通游客建议安排 30–60 分钟。',
-  navigate: '导航到总兵署', today: '查看今日信息', nightLink: '夜游后浦', factsNote: '信息可能因维修、天气或活动临时调整，出发前请再次确认。',
+  navigate: '导航到总兵署', today: '查看今日信息', nightLink: '夜游后浦', factsNote: '参加后浦夜游，可在19:30前到旅游服务中心报名，并到总兵署中庭集合。',
   worthEyebrow: '这个景点值得去吗？', worthTitle: '一座能“走进去”的清代官署',
   suitable: '适合这些游客', suitableItems: ['想了解金门历史与海防的人','喜欢古建筑与人文空间的游客','带孩子或长辈、需要平地短动线','想在金城安排半日步行的自由行游客'],
-  less: '可能觉得普通', lessItems: ['只想拍网红打卡照的人','对历史与展陈完全不感兴趣','期待大型互动或声光设施'],
+  less: '不同兴趣，这样逛更精彩', lessItems: ['喜欢拍照：先看头门、前庭与后院木棉','想轻松走走：选择20分钟重点路线','喜欢互动：看看战船模型，再接上后浦夜游'],
   advice: '我们的建议', adviceText: '值得专程前往，尤其位于后浦核心，可与模范街、城隍庙、邱良功母节孝坊组合成半日游，晚上还能接上 19:30 后浦夜游，是金城步行行程最合适的起点。',
   timeEyebrow: '你有多少时间？', timeTitle: '选一条适合你的路线', minutes: '分钟', viewRoute: '查看路线',
   highlightEyebrow: '五个不可错过的看点', highlightTitle: '进去以后重点看什么', openMap: '打开互动平面图', mapMeta: '看清 9 个点位与参观动线',
