@@ -1,0 +1,38 @@
+name: Sitemap and Search Console validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Validate sitemap, robots and newly published multilingual pages
+        run: node scripts/verify-sitemap.mjs
+      - name: Compare current public www and apex hosts
+        shell: bash
+        run: |
+          set +e
+          for url in \
+            https://kinmenzongbingshu.com/ \
+            https://www.kinmenzongbingshu.com/ \
+            https://kinmenzongbingshu.com/sitemap-index.xml \
+            https://www.kinmenzongbingshu.com/sitemap-index.xml \
+            https://www.kinmenzongbingshu.com/sitemap.xml \
+            https://kinmenzongbingshu.com/robots.txt \
+            https://www.kinmenzongbingshu.com/robots.txt; do
+            echo "PUBLIC CHECK: $url"
+            curl --max-time 20 -sSL -o /tmp/sitemap-check-response -w 'HTTP %{http_code} | final=%{url_effective} | type=%{content_type} | redirects=%{num_redirects}\n' "$url"
+            if [[ "$url" == *sitemap-index.xml* || "$url" == *sitemap.xml* || "$url" == *robots.txt* ]]; then head -c 700 /tmp/sitemap-check-response; echo; fi
+          done
