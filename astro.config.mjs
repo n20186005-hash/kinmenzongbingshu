@@ -4,7 +4,7 @@ import tailwind from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://kinmenzongbingshu.com',
+  site: 'https://www.kinmenzongbingshu.com',
   trailingSlash: 'ignore',
   redirects: {
     '/faq/': '/#faq',
