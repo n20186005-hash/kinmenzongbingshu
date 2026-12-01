@@ -16,7 +16,7 @@ const visitFlow = [
 
 const faqs = [
   { q: '金門總兵署導覽要安排多久？', a: '第一次來建議安排 45–60 分鐘。若只想看主要空間，可走 20 分鐘快速路線；想連歷史、建築與海防背景一起看，建議安排 90 分鐘。' },
-  { q: '金門總兵署有固定白天導覽嗎？', a: '一般自由參觀不必跟團。若想參加固定時段活動，本站目前重點整理的是每日 19:30 在總兵署現場報名的「後浦美麗小鎮之旅」夜間導覽；活動仍應以官方與現場公告為準。' },
+  { q: '金門總兵署有固定白天導覽嗎？', a: '一般自由參觀不必跟團。若想參加固定時段活動，本站目前重點整理的是每日 19:30 在總兵署現場報名的「後浦美麗小鎮之旅」夜間導覽；19:30 在總兵署中庭集合，先到旅遊服務中心報名。' },
   { q: '第一次參觀最不能錯過什麼？', a: '建議至少看頭門、前庭中軸、大堂、戰船與兵器展、後院木棉五個重點。時間充裕再補看東西科房、川堂與內宅。' },
   { q: '總兵署適合帶長輩或小孩嗎？', a: '主要動線以平地院落與廊道為主，路程不長。親子可把重點放在戰船模型與人物場景；長輩則可用 45 分鐘路線慢慢走。' },
   { q: '參觀完總兵署下一站去哪裡？', a: '最順的走法是接邱良功母節孝坊、浯江書院、奎閣、城隍廟與模範街；如果傍晚到訪，可先吃飯，再回總兵署參加 19:30 後浦夜遊。' },
@@ -35,7 +35,7 @@ const faqLd = faqPageLd(faqs);
     eyebrow="金門總兵署導覽"
     crumb="導覽攻略"
     title="第一次來總兵署，照這條線看最清楚"
-    intro="這一頁不是再重複開放時間，而是把「進去以後怎麼看」整理成一條實用導覽線：先看官署格局，再理解軍政與海防，最後從後院接到後浦老街。"
+    intro="從頭門到後院木棉，帶你把「進去以後怎麼看」整理成一條實用導覽線：先看官署格局，再理解軍政與海防，最後從後院接到後浦老街。"
   >
     <div class="mt-5 flex flex-wrap gap-3">
       <a href="/routes/45-minute/" class="btn btn-primary">走 45 分鐘標準路線</a>
@@ -111,8 +111,8 @@ const faqLd = faqPageLd(faqs);
     </section>
 
     <section class="mt-16 rounded-2xl border border-[var(--color-slate-line)] bg-white p-6">
-      <h2 class="font-serif text-2xl font-bold text-[var(--color-ink)]">出發前先確認</h2>
-      <p class="mt-3 text-sm leading-7 text-[var(--color-wood-soft)]">地址：{attraction.address}。開放時間、臨時休館與活動安排可能調整，請以官方與現場公告為準。本頁重點是協助你安排「參觀順序」，最新基本資訊請回到參觀資訊頁查看。</p>
+      <h2 class="font-serif text-2xl font-bold text-[var(--color-ink)]">順著這條路線出發</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--color-wood-soft)]">地址：{attraction.address}。可先走頭門、前庭、大堂，再接上後浦老街；想串聯夜遊，19:30 前到旅遊服務中心報名。查看參觀資訊頁可快速掌握開放時間、門票與交通。</p>
       <div class="mt-5 flex flex-wrap gap-3">
         <a href="/visit/" class="btn btn-primary">開放時間與門票</a>
         <a href={attraction.googleMapsUrl} target="_blank" rel="noopener" class="btn btn-secondary">Google 地圖導航 ↗</a>
