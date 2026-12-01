@@ -6,7 +6,7 @@
 export const site = {
   brand: '金門總兵署遊客指南',
   brandEn: 'Kinmen Zong Bing Shu',
-  subtitle: '獨立遊客指南',
+  subtitle: '金城後浦古蹟與步行導覽',
   domain: 'kinmenzongbingshu.com',
   tagline: '到訪前知道怎麼安排，進入後知道怎麼看。',
   verifiedAt: '2026-10-10',

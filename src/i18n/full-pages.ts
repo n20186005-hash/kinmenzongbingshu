@@ -21,11 +21,11 @@ export interface LocalizedFullPage {
 const zhHans: LocalizedFullPage[] = [
   {
     path: '/about/', title: '关于我们', eyebrow: '关于本站',
-    description: '了解金门总兵署游客指南的编辑原则、独立性与信息核实方式。',
-    intro: '这是一个帮助游客安排行程和理解现场的独立指南，不是政府或景点管理单位的官方网站。',
+    description: '了解金门总兵署游客指南的内容规划、资料来源与编辑团队。',
+    intro: '从参观路线、建筑与历史到后浦夜游，帮你一次规划好金门总兵署行程。',
     sections: [
       { title: '我们提供什么', text: '内容围绕到访前决策、现场参观和后浦周边顺游整理，尽量把开放时间、交通、路线与历史背景放在同一套清晰结构中。' },
-      { title: '我们不是官方网站', text: '本站与金门县政府、景点管理单位和官方观光机构无隶属关系。临时闭馆、活动和交通变化应以现场或官方最新公告为准。' },
+      { title: '独立网站声明', text: '本网站由独立旅游资讯编辑团队维护，与金门县政府、清金门镇总兵署管理单位及相关观光机构没有隶属关系。我们结合公开资料、现场照片与文史信息，为游客整理实用游览指南。' },
       { title: '如何保证可信', text: '优先使用政府及景点官方资料，并记录核实日期；实地经验与编辑建议会明确和官方事实区分。', bullets: ['开放时间和票价优先采用官方来源', '路线时长属于游客规划建议', '发现错误后记录修正'] },
     ],
     links: [['查看资料来源', '/sources/'], ['回报错误', '/corrections/']],
@@ -284,11 +284,11 @@ const zhHans: LocalizedFullPage[] = [
 const en: LocalizedFullPage[] = [
   {
     path: '/about/', title: 'About this guide', eyebrow: 'About',
-    description: 'Learn how this independent Kinmen Military Headquarters visitor guide is researched and maintained.',
-    intro: 'This independent guide helps visitors plan a trip and understand the site. It is not an official government or attraction website.',
+    description: 'Discover how this Kinmen Military Headquarters travel guide covers heritage, routes, practical information and local history.',
+    intro: 'Explore the headquarters, discover its history and plan an easy walk around the historic streets of Houpu.',
     sections: [
       { title: 'What the guide covers', text: 'The site combines practical planning, on-site routes and nearby Houpu attractions in one consistent guide, from opening hours and transport to history and architecture.' },
-      { title: 'Independent, not official', text: 'The guide has no affiliation with the Kinmen County Government, the attraction operator or an official tourism body. Current on-site and official notices take priority.' },
+      { title: 'Independent website statement', text: 'This travel guide is maintained by an independent editorial team and is not affiliated with the Kinmen County Government, the headquarters management or local tourism authorities. It brings together public records, on-site photographs and historical resources to help visitors plan their trip.' },
       { title: 'Editorial standards', text: 'Official sources are preferred for facts, while walking times and itinerary suggestions are clearly treated as planning advice.', bullets: ['Official sources for hours and admission', 'On-site experience for practical guidance', 'Corrections recorded after verification'] },
     ], links: [['Sources and methods', '/sources/'], ['Report a correction', '/corrections/']],
   },
