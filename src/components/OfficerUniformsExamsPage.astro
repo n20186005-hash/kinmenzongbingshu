@@ -1,0 +1,262 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import { attraction } from '../data/site';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props as Props;
+const href = (path: string) => localizedPath(locale, path);
+const photos = [
+  { name:'IMG_20260321_174626.jpg', width:4624, height:2600, group:'clothing' },
+  { name:'IMG_20260321_174632.jpg', width:2600, height:4624, group:'clothing' },
+  { name:'IMG_20260321_174637.jpg', width:2600, height:4624, group:'clothing' },
+  { name:'IMG_20260321_174740.jpg', width:4624, height:2600, group:'clothing' },
+  { name:'IMG_20260321_174838.jpg', width:2600, height:4624, group:'rank' },
+  { name:'IMG_20260321_175007.jpg', width:2600, height:4624, group:'exam' },
+  { name:'IMG_20260321_175030.jpg', width:2600, height:4624, group:'rank' },
+  { name:'IMG_20260321_175032.jpg', width:2600, height:4624, group:'rank' },
+  { name:'IMG_20260321_175033.jpg', width:2600, height:4624, group:'rank' },
+  { name:'IMG_20260321_175047.jpg', width:4624, height:2600, group:'badge' },
+  { name:'IMG_20260321_175052.jpg', width:4624, height:2600, group:'badge' },
+  { name:'IMG_20260321_175056.jpg', width:4624, height:2600, group:'badge' },
+  { name:'IMG_20260321_175105.jpg', width:2600, height:4624, group:'exam' },
+  { name:'IMG_20260321_175108.jpg', width:2600, height:4624, group:'exam' },
+] as const;
+const imageBase='/photos/officer-uniforms/';
+const copy={
+'zh-Hant-TW':{
+ title:'清代官服、武官品級與武科考試：14 張金門總兵署實拍圖解',
+ description:'走進金門總兵署官服與武科展區，閱讀清代將軍、文武官與士兵服飾、綠營兵階比較、武職補子圖紋和武科考試制度。14 張館內原始JPG可放大閱讀。',
+ intro:'清代的將軍怎麼穿？總兵和提督差在哪裡？武官又如何透過考試與軍功進入官場？從服飾展板到綠營兵階表，再看武科考試介紹與紋樣作品，這組現場照片把答案串在一起。',
+ eyebrow:'館內原圖專題 · 官服與武科',crumb:'官服、武階與武科',
+ stat:[['14 張','館內實拍原始 JPG'],['3 大主題','官服 · 品級 · 武科'],['2600–4624 px','可開啟完整原圖'],['金城後浦','清金門鎮總兵署']],
+ tocTitle:'挑一個主題開始',nav:[['官服與服制','clothing'],['綠營武官階級','ranks'],['補子與官階紋樣','badges'],['武科考試','exams'],['14 張原圖','gallery']],
+ imageAction:'開啟原始照片 · 可放大查看展板文字',
+ clothingTitle:'官服不只是衣服：將軍、官員與士兵各有制度',
+ clothingP:[
+ '館內「官員服飾」示意圖把帽子、補子、外套逐件標出；「將軍服飾」分為上身、下身與裝備，能看到肩部與胸背的防護配置。士兵服飾則以八旗標誌、衣服文字與裝備作介紹。三種穿著放在一起看，就能理解清代軍事與官僚體系裡不同的身份。',
+ '另一塊「清朝官服」展板說明：清代服飾以滿族服制為基礎，吸收漢族元素；官員外罩補服，胸前、背後的補子以動物圖紋對應文武職類及品級。官服和將軍披甲服不能混為一談，前者重視禮制和官階識別，後者也需要考量防護與行動。',
+ '圖中的「崇德」人物肖像屬於館內清代歷史介紹，可以連同官服制度一起閱讀；畫像與示意插圖均是展覽用的歷史視覺材料。',
+ ],
+ rankTitle:'看懂綠營兵階：提督、總兵、副將與基層武職',
+ rankP:[
+ '「清朝綠營兵階制比較表」將品級、官職、封階、武官別稱以及與今日軍制的對照放在同一張表中。從一品的提督、正二品的總兵，到副將、參將、遊擊、都司、守備、千總、把總與外委職，官階愈往下，職責就愈接近具體的營伍、駐防與日常軍務。',
+ '表格右側另以城鎮駐軍與防守、地方守備、汛塘巡防等方式說明職責。今日軍階欄是方便理解的參照，不宜當成兩個時代完全相同的正式制度。',
+ ],
+ rankCol:['展板所列品級','官職','理解重點'],
+ rankRows:[['從一品','提督','較高層級的綠營武官'],['正二品','總兵','統領一鎮軍務與防務'],['從二品','副將','協助區域防務與帶兵'],['正三品','參將','武職體系中的重要帶兵官'],['正五品','守備','營伍及地方守備相關職務'],['正六品、正七品','千總、把總','較貼近日常駐防與兵員管理']],
+ badgeTitle:'「補子」怎麼辨官階？再看館內的動物紋樣',
+ badgeP:[
+ '補子是官服前胸和後背可辨識身份的方形徽飾。館內解說把提督、總兵與副將、都司、守備及較低階武職分組介紹，並配上麒麟、獅、虎、熊等象徵圖像。',
+ '現場還有一整排裱框的彩色圖紋作品：動物、山石、海水、雲彩與吉祥紋樣交織成畫面。這些照片最值得點開原圖看繡紋構成，搭配旁邊的職級介紹，理解圖案如何承載官階與威儀。',
+ ],
+ examTitle:'武科怎麼考？從騎射與武技看清代武官養成',
+ examP:[
+ '「武科考試」展板以流程圖串起考試階段、科場規範與武技項目。相較於文科考試偏重經典文章，武科同時關注騎射、步射與力量技藝，考生除了熟悉規範，也需要展示實際武藝。',
+ '這組展板配合館內人物插圖，用簡明的敘述讓旅客理解武官任用的另一條道路。考取功名不等於立刻擔任總兵，任官仍牽涉品級、職缺、任用及軍功等條件。',
+ ],
+ routeTitle:'參觀時這樣看更容易記住',route:[
+ ['先從官服展板開始','分清將軍甲冑、官員補服與士兵服飾，留意帽飾、袖口、胸背圖紋。'],
+ ['再讀綠營品級表','從提督、總兵一路往下看，把官職與營務職責連起來。'],
+ ['轉到補子紋樣區','先讀各級武官圖像的解說，再放大看裱框作品的細部。'],
+ ['最後看武科考試','了解射藝、武技與考試程序，再回頭想像一位武官的仕途。'],
+ ],
+ galleryTitle:'14 張現場原圖：逐張查看細節',
+ galleryIntro:'所有照片保留上傳的原始JPG，點開即可按原解析度查看展板、官階表與圖紋。照片中的展板、肖像與紋樣作品共同構成這個館內導覽。',
+ captions:[
+ '將軍、官員與士兵服飾對照展板','「崇德」歷史人物肖像展板','官服與補子圖紋說明展板','「清朝官服」與官員肖像介紹',
+ '「清朝綠營兵階制比較表」','武職展覽的情境人物插圖','武官品級與動物圖案解說（一）','武官品級與動物圖案解說（二）','武職圖紋、品級展板另一視角',
+ '官階紋樣裱框作品（一）','官階紋樣裱框作品（二）','官階紋樣裱框作品局部','武科考試程序介紹展板（一）','武科考試程序介紹展板（二）'
+ ],
+ faqTitle:'常見問題',faqs:[
+ ['金門總兵署有清代官服展示嗎？','有。館內展板介紹將軍服飾、官員補服與士兵服飾，並說明帽飾、補子和不同身份的衣著特點。'],
+ ['總兵是幾品武官？','這批館內綠營兵階比較表將總兵列為正二品，提督列為從一品；制度應結合清代官制脈絡理解。'],
+ ['補子和軍裝有什麼不同？','補子是官服上的識別圖紋；將軍披甲或士兵服裝則有不同的裝備和功能，館內示意圖把它們分開呈現。'],
+ ['可以放大閱讀展板嗎？','可以。本頁每張圖片連到原始JPG，包含官階表、武科流程與官服文字。']
+ ],
+ relatedTitle:'順著總兵署繼續探索', related:[['館內古文書與印信','/inside/official-documents/'],['總兵署內部空間','/inside/'],['入口到大堂實拍','/inside/entrance-main-hall/'],['地牢與五刑展示','/inside/dungeon/']],
+ sourceTitle:'參考資訊'
+},
+'zh-Hans':{
+ title:'清代官服、武官品级与武科考试：14张金门总兵署实拍图解',
+ description:'走进金门总兵署官服与武科展区，了解清代将军、官员与士兵服饰、绿营兵阶、武职补子纹样及武科考试制度。14张原始JPG可放大阅读。',
+ intro:'清代将军怎么穿？总兵和提督有什么区别？武官又如何通过考试与军功进入官场？从官服展板、绿营兵阶表到武科考试介绍，这组现场照片把几个问题放在一起讲清楚。',
+ eyebrow:'馆内原图专题 · 官服与武科',crumb:'官服、武阶与武科',
+ stat:[['14张','馆内实拍原始JPG'],['3大主题','官服 · 品级 · 武科'],['2600–4624 px','可查看完整原图'],['金城后浦','清金门镇总兵署']],
+ tocTitle:'选择感兴趣的主题',nav:[['官服与服制','clothing'],['绿营武官品级','ranks'],['补子与官阶纹样','badges'],['武科考试','exams'],['14张原图','gallery']],
+ imageAction:'打开原始照片 · 可以放大阅读展板',
+ clothingTitle:'官服不只是衣服：将军、官员和士兵各有制度',
+ clothingP:[
+ '馆内“官员服饰”示意图标出了帽子、补子和外套；“将军服饰”分为上身、下身及装备，也能看到肩部与胸背防护部件。士兵服饰则结合八旗标志、文字和随身装备介绍。三种着装并列，清代官员与军队身份便容易分清。',
+ '另一块“清朝官服”展板解释：清代服制以满族服饰为基础，结合汉族元素；官员补服的胸前、背后通过动物纹样标示职类及品级。礼仪官服与披甲军装各有用途。',
+ '“崇德”肖像属于馆内历史人物介绍，可与官服制度一同阅读；肖像和插图都是展览呈现历史的视觉资料。'
+ ],
+ rankTitle:'读懂绿营兵阶：提督、总兵、副将与基层武职',
+ rankP:[
+ '“清朝绿营兵阶制比较表”同时列出品级、官职、封阶、武官别称和现代军阶参照。从提督、总兵到副将、参将、游击、都司、守备、千总、把总及外委职，展板把层级与驻防、带兵职责联系在一起。',
+ '表格右侧介绍城镇防卫、驻军协防和汛塘巡防等不同职务。现代军阶一栏只适合作为理解上的对照，不代表两个时代的官制完全相同。'
+ ],
+ rankCol:['展板品级','官职','理解重点'],
+ rankRows:[['从一品','提督','较高层级的绿营武官'],['正二品','总兵','统领一镇军务与防务'],['从二品','副将','协助区域防务和带兵'],['正三品','参将','武职体系中的重要带兵官'],['正五品','守备','营伍及地方守备相关职务'],['正六品、正七品','千总、把总','更接近日常驻防与兵员管理']],
+ badgeTitle:'补子如何区分官阶？看懂动物与吉祥纹样',
+ badgeP:[
+ '补子是官服胸前、背后的身份识别图纹。馆内解说将提督、总兵与副将、都司、守备以及较低阶武职分类，并展示麒麟、狮子、老虎、熊等象征形象。',
+ '现场还有多幅装裱的彩色纹样作品，动物、山石、海水、云彩等细节都很丰富。可以先看对应的官阶说明，再打开原图观察纹样结构。'
+ ],
+ examTitle:'武科怎么考？骑射、武技与清代武官培养',
+ examP:[
+ '“武科考试”展板用流程图介绍各个考试阶段与武技项目。和偏重文章的文科考试相比，武科同样关注骑射、步射、力量及其他武艺，要求考生展示实际技能。',
+ '馆内还配有情境人物插图，用简明的方式介绍应考与武职制度。取得功名不等于直接成为总兵，任官仍与品级、职缺、任用和军功有关。'
+ ],
+ routeTitle:'参观时建议这样安排',route:[
+ ['先看官服展板','区分将军甲胄、官员补服和士兵着装，留意帽饰、袖口与胸背纹样。'],
+ ['再读绿营品级表','从提督、总兵向下看，把官职与军务职责联系起来。'],
+ ['转到补子纹样区','先读各品级的纹样解说，再放大查看装裱作品。'],
+ ['最后看武科考试','从射艺与武技认识考试制度，再想象武官的仕途。']
+ ],
+ galleryTitle:'14张现场原图：逐张查看细节',
+ galleryIntro:'所有照片保持上传的原始JPG内容，点击可按原始分辨率打开，查看文字、纹样与展示细节。',
+ captions:['将军、官员与士兵服饰对照展板','“崇德”历史人物肖像展板','官服与补子纹样说明展板','“清朝官服”与官员肖像介绍','“清朝绿营兵阶制比较表”','武职展览情境人物插图','武官品级与动物纹样说明（一）','武官品级与动物纹样说明（二）','武官品级说明另一视角','官阶纹样装裱作品（一）','官阶纹样装裱作品（二）','官阶纹样作品细节','武科考试程序展板（一）','武科考试程序展板（二）'],
+ faqTitle:'常见问题',faqs:[
+ ['金门总兵署展示清代官服吗？','有。馆内介绍将军、官员及士兵服饰，并说明帽饰、补子与身份区别。'],
+ ['总兵是几品武官？','这批绿营兵阶表将总兵列为正二品，提督列为从一品。'],
+ ['补子与军装有什么区别？','补子是官服的身份识别纹样；披甲与士兵服装各有不同用途。'],
+ ['能放大查看展板文字吗？','可以。本页全部照片都链接原始JPG，可打开查看官阶表和武科考试细节。']
+ ],
+ relatedTitle:'继续探索馆内空间',related:[['馆内古文书与印信','/inside/official-documents/'],['总兵署内部空间','/inside/'],['入口与大堂实拍','/inside/entrance-main-hall/'],['地牢与五刑展示','/inside/dungeon/']],
+ sourceTitle:'资料参考'
+},
+en:{
+ title:'Qing Official Uniforms, Military Ranks & Examinations: 14 Kinmen Museum Photos',
+ description:'Explore original full-resolution museum photographs of Qing official dress, general armour, Green Standard Army ranks, rank-badge patterns and military examinations at Kinmen Military Headquarters.',
+ intro:'What distinguished a Qing general’s uniform from an official robe? How did the zongbing rank relate to other officers? These photographed displays connect clothing, rank and military examination into one easy-to-follow gallery.',
+ eyebrow:'Original museum photos · Dress and military exams',crumb:'Official dress and military ranks',
+ stat:[['14 photos','Original full-resolution JPEGs'],['3 themes','Dress · Rank · Exams'],['2600–4624 px','Open original images'],['Jincheng, Kinmen','Qing Military Headquarters']],
+ tocTitle:'Choose a topic',nav:[['Uniforms and clothing','clothing'],['Green Standard Army ranks','ranks'],['Rank badges and motifs','badges'],['Military examinations','exams'],['All 14 photographs','gallery']],
+ imageAction:'Open the original image to read the display text',
+ clothingTitle:'Dress told you who someone was: generals, officials and soldiers',
+ clothingP:[
+ 'The museum’s clothing diagram distinguishes a general’s upper and lower garments and protective equipment from the hats, rank badges and outer garments of civil and military officials. Soldier dress is presented separately, with Eight Banner markings and other identification features.',
+ 'A second panel explains that Qing clothing drew on Manchu dress and incorporated Han Chinese elements. Rank badges on the front and back of official robes helped identify a wearer’s status, while a general’s armoured equipment had additional practical functions.',
+ 'A portrait marked “Chongde” appears in the historical displays. It provides a visual reference for the period alongside the illustrated clothing guides.'
+ ],
+ rankTitle:'From tidu to zongbing: reading the Green Standard Army rank chart',
+ rankP:[
+ 'The museum’s comparison chart places official rank, military office, honorary titles, alternative names and modern rank equivalents side by side. It includes tidu (provincial commander-in-chief), zongbing (regional commander), deputy generals, assistant generals and officers responsible for more local garrisons.',
+ 'Modern equivalents are an aid to understanding rather than identical ranks across different periods. The chart also distinguishes commanding forces, assisting in garrison defence and overseeing local outposts.'
+ ],
+ rankCol:['Qing rank','Position','How to understand it'],
+ rankRows:[['1B','Tidu (Provincial Commander)','Senior Green Standard officer'],['2A','Zongbing (Regional Commander)','Commander of a regional military district'],['2B','Deputy General','Assists in military command'],['3A','Assistant General','Senior field or garrison officer'],['5A','Shoubei (Commandant)','Local garrison command'],['6A–7A','Qianzong / Bazong','Company and squad leadership']],
+ badgeTitle:'Animal symbols on rank badges and embroidered designs',
+ badgeP:[
+ 'A buzi rank badge was worn on official robes as a visible symbol of rank. The museum panels connect individual military grades with animals such as the qilin, lion, tiger and bear.',
+ 'Several framed designs show colourful animals surrounded by waves, rocks, clouds and decorative motifs. Look closely at their composition and compare them with the labelled display cards; each full-size JPEG can be opened directly.'
+ ],
+ examTitle:'How did the military examinations work?',
+ examP:[
+ 'The military examination panels describe stages of assessment and the emphasis placed on martial skills. Alongside written learning and examination procedure, candidates were expected to demonstrate abilities such as archery and physical techniques.',
+ 'Illustrated characters and step-by-step panels make the historical system approachable. Passing examinations was only part of an officer’s career; appointment and advancement were also tied to available posts, service and military achievements.'
+ ],
+ routeTitle:'A simple route through the exhibition',route:[
+ ['Start with clothing','Compare armour, robes, headwear and the front-and-back rank badge diagrams.'],
+ ['Read the rank chart','Follow the sequence from tidu and zongbing down to officers commanding smaller units.'],
+ ['Inspect the motifs','Match the animal symbols on the information cards to the framed designs.'],
+ ['Finish at the examinations','Read the stages and martial-skills displays to understand pathways into military service.']
+ ],
+ galleryTitle:'All 14 original museum photographs',
+ galleryIntro:'Each photograph retains its original JPEG resolution and links to the full file so you can zoom in on Chinese labels, rank charts and the textile motifs.',
+ captions:['Illustrated uniforms of generals, officials and soldiers','Historical portrait marked Chongde','Guide to robe badges and official clothing','Qing official attire information panel','Qing Green Standard Army rank comparison chart','Illustrated character in the military exhibition','Military rank symbols and explanations (I)','Military rank symbols and explanations (II)','Another view of military-rank panels','Framed rank-insignia designs (I)','Framed rank-insignia designs (II)','Details of framed insignia motifs','Military examinations display (I)','Military examinations display (II)'],
+ faqTitle:'Frequently asked questions',faqs:[
+ ['Does the headquarters exhibit Qing official clothing?','Yes. Its panels compare general, official and soldier clothing, including headwear and rank badges.'],
+ ['What rank was a zongbing?','The Green Standard comparison chart lists a zongbing as a second-rank officer, below the tidu.'],
+ ['What is a buzi?','A rank badge worn on an official robe, distinguished by decorative animal motifs.'],
+ ['Can I read the original Chinese exhibition text?','Yes. Click any gallery image to open its full-resolution original JPEG.']
+ ],
+ relatedTitle:'More to explore',related:[['Historical documents and official seals','/inside/official-documents/'],['Inside the headquarters','/inside/'],['Main Gate and Great Hall','/inside/entrance-main-hall/'],['Dungeon and punishment displays','/inside/dungeon/']],
+ sourceTitle:'Further reading'
+}
+} as const;
+const c=copy[locale];
+
+const groups=[
+ {id:'clothing',title:c.clothingTitle,description:c.clothingP,highlight:'IMG_20260321_174626.jpg'},
+ {id:'ranks',title:c.rankTitle,description:c.rankP,highlight:'IMG_20260321_174838.jpg'},
+ {id:'badges',title:c.badgeTitle,description:c.badgeP,highlight:'IMG_20260321_175052.jpg'},
+ {id:'exams',title:c.examTitle,description:c.examP,highlight:'IMG_20260321_175105.jpg'}
+] as const;
+const image=(name:string)=>photos.find(p=>p.name===name)!;
+---
+<Layout title={c.title} description={c.description} active="/inside/" pageType="Article">
+ <PageHeader eyebrow={c.eyebrow} crumb={c.crumb} title={c.title} intro={c.intro}>
+   <div class="mt-5 flex flex-wrap gap-3">
+     <a href={href('/inside/')} class="btn btn-primary">{locale==='en'?'Explore the galleries':locale==='zh-Hans'?'查看馆内导览':'查看館內導覽'} →</a>
+     <a href={attraction.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">{locale==='en'?'Directions':locale==='zh-Hans'?'地图导航':'地圖導航'} ↗</a>
+   </div>
+ </PageHeader>
+ <main class="container-page py-12">
+   <section class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+     {c.stat.map(([value,label])=><div class="card p-4"><p class="font-serif text-xl font-bold text-[var(--color-ink)]">{value}</p><p class="mt-1 text-xs leading-6 text-[var(--color-wood-soft)]">{label}</p></div>)}
+   </section>
+
+   <section class="mt-12 rounded-3xl bg-[var(--color-paper-deep)] p-6 sm:p-8">
+     <h2 class="font-serif text-2xl font-bold text-[var(--color-ink)]">{c.tocTitle}</h2>
+     <nav class="mt-5 flex flex-wrap gap-3" aria-label={c.tocTitle}>
+       {c.nav.map(([title,anchor])=><a href={'#'+anchor} class="rounded-full border border-[var(--color-slate-line)] bg-white px-4 py-2 text-sm font-medium text-[var(--color-brick)] hover:border-[var(--color-brick)]">{title} ↓</a>)}
+     </nav>
+   </section>
+
+   {groups.map((group,index)=><section id={group.id} class="mt-20 scroll-mt-24">
+     <p class="eyebrow">{String(index+1).padStart(2,'0')} / 04</p>
+     <h2 class="mt-2 max-w-4xl font-serif text-3xl font-bold text-[var(--color-ink)]">{group.title}</h2>
+     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-start">
+       <div class="space-y-5">{group.description.map(p=><p class="leading-8 text-[var(--color-wood-soft)]">{p}</p>)}</div>
+       <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+         <a href={imageBase+group.highlight} target="_blank" rel="noopener noreferrer" class="block">
+           <img src={imageBase+group.highlight} alt={c.captions[photos.findIndex(p=>p.name===group.highlight)]} width={image(group.highlight).width} height={image(group.highlight).height} loading="lazy" decoding="async" class="max-h-[620px] w-full object-contain bg-[var(--color-paper-deep)]"/>
+         </a>
+         <figcaption class="p-4 text-sm leading-6 text-[var(--color-wood-soft)]">{c.imageAction}</figcaption>
+       </figure>
+     </div>
+     {group.id==='ranks' && <div class="mt-8 overflow-x-auto rounded-2xl border border-[var(--color-slate-line)] bg-white shadow-[var(--shadow-card)]">
+       <table class="w-full min-w-[540px] text-sm"><thead class="bg-[var(--color-paper-deep)]"><tr>{c.rankCol.map(t=><th class="px-4 py-3 text-left">{t}</th>)}</tr></thead>
+       <tbody>{c.rankRows.map(row=><tr class="border-t border-[var(--color-slate-line)]">{row.map(value=><td class="px-4 py-3 leading-6">{value}</td>)}</tr>)}</tbody></table>
+     </div>}
+   </section>)}
+
+   <section id="gallery" class="mt-20 scroll-mt-24">
+     <p class="eyebrow">{locale==='en'?'Original photography':locale==='zh-Hans'?'馆内原图':'館內原圖'}</p>
+     <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{c.galleryTitle}</h2>
+     <p class="mt-4 max-w-3xl leading-8 text-[var(--color-wood-soft)]">{c.galleryIntro}</p>
+     <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+       {photos.map((photo,i)=><figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+         <a href={imageBase+photo.name} target="_blank" rel="noopener noreferrer" title={c.imageAction} class="block">
+           <img src={imageBase+photo.name} width={photo.width} height={photo.height} loading="lazy" decoding="async" alt={c.captions[i]} class="aspect-[4/3] w-full object-contain bg-[var(--color-paper-deep)]"/>
+         </a>
+         <figcaption class="p-4 text-sm leading-7 text-[var(--color-wood-soft)]">{String(i+1).padStart(2,'0')} · {c.captions[i]}</figcaption>
+       </figure>)}
+     </div>
+   </section>
+
+   <section class="mt-20">
+     <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.routeTitle}</h2>
+     <ol class="mt-7 grid gap-5 md:grid-cols-2">
+       {c.route.map(([title,detail],i)=><li class="card flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full step-num font-bold">{i+1}</span><div><h3 class="font-serif text-xl font-bold text-[var(--color-ink)]">{title}</h3><p class="mt-2 text-sm leading-7">{detail}</p></div></li>)}
+     </ol>
+   </section>
+   <section class="mt-20">
+     <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.faqTitle}</h2>
+     <div class="mt-7 max-w-4xl divide-y divide-[var(--color-slate-line)] overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+       {c.faqs.map(([q,a])=><details><summary class="cursor-pointer px-5 py-4 font-semibold text-[var(--color-ink)]">{q}</summary><p class="px-5 pb-5 text-sm leading-7 text-[var(--color-wood-soft)]">{a}</p></details>)}
+     </div>
+   </section>
+   <section class="mt-20">
+     <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.relatedTitle}</h2>
+     <div class="mt-6 grid gap-4 md:grid-cols-2">{c.related.map(([title,path])=><a href={href(path)} class="card group font-serif text-xl font-bold text-[var(--color-ink)] hover:text-[var(--color-brick)]">{title} →</a>)}</div>
+   </section>
+   <section class="mt-16 border-t border-[var(--color-slate-line)] pt-8">
+     <h2 class="font-serif text-xl font-bold">{c.sourceTitle}</h2>
+     <a href="https://kinmen.travel/zh-tw/Travel/Attraction/393" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-sm font-medium text-[var(--color-brick)] underline underline-offset-4">金門觀光旅遊網 · 清金門鎮總兵署 ↗</a>
+   </section>
+ </main>
+</Layout>
