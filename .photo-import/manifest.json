@@ -1,0 +1,58 @@
+[
+  {
+    "name": "IMG_20260321_174312.jpg",
+    "sha256": "4f497b095880df2202e18da3075fe9302b3412f68403b24a942de3c96e769bc6",
+    "bytes": 3329403,
+    "width": 2600,
+    "height": 4624
+  },
+  {
+    "name": "IMG_20260321_174324.jpg",
+    "sha256": "7e41e7f50a74167f2af4ef7c4a3858a3bf9d7b8eb1b311ff2453869b588885de",
+    "bytes": 3184085,
+    "width": 4624,
+    "height": 2600
+  },
+  {
+    "name": "IMG_20260321_174340.jpg",
+    "sha256": "baa9d59fbf04cf5d4e3482919f2e05fa6f174e5dd71a05c75a47ddbccf907a81",
+    "bytes": 2168576,
+    "width": 4624,
+    "height": 2600
+  },
+  {
+    "name": "IMG_20260321_174350.jpg",
+    "sha256": "d5137fc7329d088a8d42bd75bcb1f3bd4304942defcd771402433c96cd19709d",
+    "bytes": 3325750,
+    "width": 2600,
+    "height": 4624
+  },
+  {
+    "name": "IMG_20260321_174352.jpg",
+    "sha256": "5e0306e2b48d987c8bca960b53f1a46427e878cb8186c68cc16fdb6fd7e0b67f",
+    "bytes": 3127710,
+    "width": 2600,
+    "height": 4624
+  },
+  {
+    "name": "IMG_20260321_174918.jpg",
+    "sha256": "f5debd147798b819f1a23a193bc4f55ef821ba4241ea8264d0edd4df38ab9f68",
+    "bytes": 3709575,
+    "width": 2600,
+    "height": 4624
+  },
+  {
+    "name": "IMG_20260321_174921.jpg",
+    "sha256": "9bdb9de0fe1d8e5094c83c4b6734e2735f9775455ea73b53aa97d5e675a53532",
+    "bytes": 3661284,
+    "width": 4624,
+    "height": 2600
+  },
+  {
+    "name": "IMG_20260321_174927.jpg",
+    "sha256": "4bceb61690714867f6bae30f99e467d4ebfc6ce169b42f227e6177c09bbdcdaf",
+    "bytes": 3468126,
+    "width": 4624,
+    "height": 2600
+  }
+]

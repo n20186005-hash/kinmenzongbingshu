@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import { localizedPath, type Locale } from '../i18n/config';
+import { attraction } from '../data/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const lp = (path: string) => localizedPath(locale, path);
+const isEnglish = locale === 'en';
+const isSimplified = locale === 'zh-Hans';
+
+const files = [
+  { name: 'IMG_20260321_174312.jpg', width: 2600, height: 4624, group: 'exam' },
+  { name: 'IMG_20260321_174324.jpg', width: 4624, height: 2600, group: 'insignia' },
+  { name: 'IMG_20260321_174340.jpg', width: 4624, height: 2600, group: 'insignia' },
+  { name: 'IMG_20260321_174350.jpg', width: 2600, height: 4624, group: 'records' },
+  { name: 'IMG_20260321_174352.jpg', width: 2600, height: 4624, group: 'records' },
+  { name: 'IMG_20260321_174918.jpg', width: 2600, height: 4624, group: 'records' },
+  { name: 'IMG_20260321_174921.jpg', width: 4624, height: 2600, group: 'records' },
+  { name: 'IMG_20260321_174927.jpg', width: 4624, height: 2600, group: 'records' },
+] as const;
+const imageBase = '/photos/collections/';
+
+const content = {
+  'zh-Hant-TW': {
+    eyebrow: '館內實拍專題 · 文書與武職制度',
+    title: '清金門鎮總兵署館內文書展：武科榜單、官署牌件與清代奏摺',
+    description: '以8張未縮小的館內實拍原圖，探索清金門鎮總兵署的武科榜單、金屬牌件、誥命奏摺及文書卷冊。逐件介紹展品細節、清代官署制度與觀展重點。',
+    intro: '穿過總兵署的大堂與廊房，展櫃裡的古文書與金屬牌件也很值得停下來看。把鏡頭放近，從名次、官職、印文、題籤到奏摺的層層文字，都能看見清代制度如何落在一張紙、一件牌上。',
+    quick: '這一頁可以看什麼',
+    summary: [
+      ['8 張原圖', '保留相機檔案的完整像素'],
+      ['武科與榜單', '姓名、名次與籍貫的書寫方式'],
+      ['官署牌件', '文字、孔位與金屬表面細節'],
+      ['清代文書', '奏摺、題籤、印記及卷冊展示'],
+    ],
+    hints: ['直接點擊任一照片，可打開原始 JPG 大圖；展櫃文字能放大查看。', '先看右起直書的文書格式，再尋找人名、年月、官職與印記。', '展櫃呈現的是館內展示內容；照片圖說以畫面看得見的細節和館方展區脈絡為主。'],
+    sections: [
+      { id: 'exam', eyebrow: '第一站 · 武科與題名', title: '從榜單看清代武職如何選才', paragraphs: [
+        '照片中的長幅摺頁以直書欄列呈現不同名次、姓名與籍貫，一眼就能看出傳統榜單重視的秩序：先分等第，再列錄取者的身分資訊。閱讀時可以順著欄位逐行比對，觀察不同地名與排列方式。',
+        '金門總兵署展區介紹武科考試、武官事蹟與官階制度。武科與文科同樣具有選拔人才的制度功能，但考核內容與日後的軍事職責不同；這張榜單正適合當作理解「考試—授職—軍政」的入口。',
+      ], imageIds: [0] },
+      { id: 'insignia', eyebrow: '第二站 · 牌件與官署身分', title: '金屬牌件、木牌與文書，從細節看身分識別', paragraphs: [
+        '第二張照片的紅色展底上放著兩件金屬牌件，上方另有一枚長方形雕刻木牌。可以放大細看金屬表面的字樣、邊緣紋飾和穿孔，理解這類器物為何適合用來呈現身分或職務識別。',
+        '第三張照片把一件金屬牌與密集書寫的長幅文書放在一起。展件之間的對照很有意思：牌件簡短醒目，文書卻需要詳列緣由、稱謂與程序。兩種載體反映了清代官署日常運作的不同需求。',
+      ], imageIds: [1,2] },
+      { id: 'records', eyebrow: '第三站 · 奏摺與卷冊', title: '清代公文如何被書寫、折疊與保存', paragraphs: [
+        '展櫃裡的長幅直書文書、摺疊冊頁和卷軸，讓人看見傳統官文書的不同樣貌。手寫文字、印記、欄線、紙張折痕與題籤，都比單純的「公文」二字更具體。',
+        '其中一件外部題籤可見「乾隆捌年」和「直隸總督高斌奏摺」字樣。讀這類展件時，可先辨認年月與官職，再逐步閱讀內文；一件摺疊文書也因此變成理解官員向朝廷陳報事務的切入點。',
+        '另一張照片呈現成排彩色卷件。與其只看顏色，更值得觀察卷軸的排列、外裝與紙面文字：它們和手寫奏摺、題名冊放在同一個展區，讓文書的保存與展示方式變得可視化。',
+      ], imageIds: [3,4,5,6,7] },
+    ],
+    captions: [
+      '武科相關題名摺頁實拍：多欄直書的名次、姓名與籍貫排列，可開啟原始大圖逐欄閱讀。',
+      '紅底展櫃中的金屬牌件與木牌：可觀察雕刻、牌緣、穿孔和字形。',
+      '展櫃中的長幅公文與牌件：文字、印記和身分標識的展示對照。',
+      '直書長幅文書實拍：注意行距、紙張紋理及書寫方向。',
+      '玻璃展櫃內的古文書：紙面墨跡、欄位與印記可在原圖中放大查看。',
+      '成排彩色卷件的館內展示：留意外裝、卷首及字跡的保存方式。',
+      '文書題籤特寫：可辨識「乾隆捌年」「直隸總督高斌奏摺」等字樣。',
+      '多頁摺疊文書與卷冊：透過完整畫面觀察冊頁的裝裱、折法與書寫。',
+    ],
+    view: '開啟完整原圖', fileLabel: '原始 JPG', galleryTitle: '逐張查看館內實拍原圖',
+    visitTitle: '到現場，依這個順序看更有收穫',
+    visit: [
+      ['先看展區', '從東側武科與武官制度展示，認識官職、名次和服制，再到西側文書展櫃。'],
+      ['讀榜單', '比較直書欄位、名次和姓名；先看整體排序，再挑幾行慢慢讀。'],
+      ['看牌件', '觀察銅色表面、邊框紋飾與孔位，再對照展櫃內的文字說明。'],
+      ['放大文書', '回到本頁打開原圖，從題籤、官職、年月、印記等細節接續閱讀。'],
+    ],
+    relatedTitle: '繼續探索總兵署',
+    related: [['署內完整導覽', '/inside/', '從頭門到後院，各展間如何串起來'], ['從頭門到大堂', '/inside/entrance-main-hall/', '入口、平面配置圖及大堂實拍'], ['地牢與刑獄展示', '/inside/dungeon/', '了解另一種官署司法展示'], ['歷史建築模型', '/history/building-evolution/', '從 1:75 模型理解官署格局']],
+    sourceTitle: '延伸認識這些展品', sourceText: '總兵署現場展區與金門文化資產資料提供了官制、武科和奏摺展示的脈絡。',
+  },
+  'zh-Hans': {
+    eyebrow: '馆内实拍专题 · 文书与武职制度',
+    title: '清金门镇总兵署馆内文书展：武科榜单、官署牌件与清代奏折',
+    description: '通过8张保持原始分辨率的馆内照片，了解清金门镇总兵署的武科榜单、金属牌件、诰命奏折与文书卷册，附展品解说和原图放大查看。',
+    intro: '穿过总兵署的大堂与廊房，展柜里的古文书和金属牌件同样值得细看。放大照片，从名次、官职、印文、题签到奏折的文字，便能发现清代制度怎样落实到具体的文书与器物上。',
+    quick: '本页可以看什么',
+    summary: [['8张原图','保留原始相机文件像素'],['武科与榜单','姓名、名次和籍贯的书写方式'],['官署牌件','文字、穿孔及金属细节'],['清代文书','奏折、题签、印记及卷册展示']],
+    hints: ['点击照片即可打开完整JPG大图，放大查看展柜上的文字。','先看右起直书的格式，再寻找姓名、年月、官职和印记。','图说依据照片可见的展品特征与馆内展区内容整理。'],
+    sections: [
+      {id:'exam',eyebrow:'第一站 · 武科与题名',title:'从榜单了解清代武职如何选才',paragraphs:['长幅折页以直书栏目排列名次、姓名和籍贯，先分等第再记录人员信息。这种写法让考试结果直观可见，也能从中观察清代榜单的形式。','总兵署展区介绍武科考试、武官事迹和官阶制度。武科与文科都承担人才选拔功能，而武科更贴近军事职责；这份展示可作为理解科举、武职与军政关系的起点。'],imageIds:[0]},
+      {id:'insignia',eyebrow:'第二站 · 牌件与身份',title:'金属牌件和文书：识别与记录的两种形式',paragraphs:['红色展柜里陈列两件金属牌件，上方还有一件长方形木牌。细看可以辨认牌面字样、边缘纹饰与穿孔，理解这种随身或机构使用的牌件为什么强调易读、耐用。','另一张照片把金属牌件与一幅密集书写的文书放在一起：前者简短醒目，后者需要详写缘由、称谓与程序，是了解官署运作的两个不同角度。'],imageIds:[1,2]},
+      {id:'records',eyebrow:'第三站 · 奏折与卷册',title:'一张纸怎样变成呈递朝廷的正式文书',paragraphs:['展柜中的长幅直书文书、折页和卷轴展示了传统官文书的多种形态。除了正文，折痕、题签、纸面印记和装裱方式也是值得关注的细节。','其中一件题签上能辨认“乾隆捌年”“直隶总督高斌奏折”等文字。先看年月和官职，再读文书内容，便容易理解奏折作为官员陈报政务的文书载体。','成排彩色卷件则展示另一种保存形式。观察卷轴排列、封装和字迹，会发现文书在阅读之外，也需要整理、保管与展示。'],imageIds:[3,4,5,6,7]},
+    ],
+    captions:['武科题名折页：直书排列名次、姓名与籍贯，可以在原图里放大阅读。','红底展柜里的金属牌件与木牌，留意雕刻、牌边与穿孔。','长幅文书与金属牌件组合展示，文字和身份标识并列出现。','直书长幅文书：留意书写方向、行距与纸张质感。','馆内展示的文书：纸张墨迹、印记与栏位可以放大查看。','彩色卷件展柜：观察卷轴外装、排列和文字。','题签特写：可辨认“乾隆捌年”“直隶总督高斌奏折”字样。','多页折叠文书与卷册，观察装裱与排版方式。'],
+    view:'打开完整原图',fileLabel:'原始JPG',galleryTitle:'逐张查看馆内实拍原图',
+    visitTitle:'到现场这样看更清楚',visit:[['先看展区','从武科和武官制度展柜开始，再到西侧文书展柜。'],['看榜单','先观察名次排列，再辨认姓名和籍贯。'],['看牌件','注意牌面文字、铜色表面、边框与孔位。'],['读文书','打开照片原图，比较题签、年月、印记和正文。']],
+    relatedTitle:'继续探索总兵署',related:[['馆内完整导览','/inside/','从头门到后院的展厅动线'],['从头门到大堂','/inside/entrance-main-hall/','入口、平面图及大堂实拍'],['地牢与刑狱展示','/inside/dungeon/','认识官署司法展示'],['历史建筑模型','/history/building-evolution/','从比例模型看建筑格局']],
+    sourceTitle:'展览资料与历史背景',sourceText:'馆内展区及金门文化资产资料提供武科、官职、奏折与展品陈列的背景。',
+  },
+  'en': {
+    eyebrow: 'On-site photographs · Documents & military examinations',
+    title: 'Documents and Artefacts at Kinmen Military Headquarters',
+    description: 'Explore eight full-resolution museum photographs of Qing military examination lists, official identification plaques, memorials, scrolls and historical documents at Kinmen Military Headquarters.',
+    intro: 'Beyond the central hall, the display cases tell a different story of the Qing administration. Examination lists, plaques, memorials and written records show how names, ranks, dates and official decisions were preserved on paper and objects.',
+    quick: 'Highlights of this collection',
+    summary: [['8 original photos','Full camera resolution retained'],['Military examinations','Names, ranks and places of origin'],['Official plaques','Lettering, metalwork and pierced edges'],['Qing documents','Memorials, labels, seals and scrolls']],
+    hints: ['Select any photograph to open the original full-size JPG and zoom into its writing.','Start by looking for vertical columns, dates, personal names, official titles and seals.','Captions describe visible features and the broader museum display context.'],
+    sections: [
+      {id:'exam',eyebrow:'Stop 01 · Examination registers',title:'Reading names and ranks in the military examination tradition',paragraphs:['The long folding display shows names, ranks and places of origin in vertical columns. Its ordered layout makes the recording of examination results visible: grades first, followed by individual entries.','Kinmen Military Headquarters presents Qing military examinations alongside accounts of generals and the official rank system. The military examination tradition connected scholarly assessment with appointments and military service.'],imageIds:[0]},
+      {id:'insignia',eyebrow:'Stop 02 · Plaques and identities',title:'Small plaques and long documents: two forms of official identification',paragraphs:['Two metal plaques sit against a red display surface with a carved wooden plaque above them. Zoom in to notice characters, decorative borders and small holes in the metalwork.','Another showcase pairs a plaque with a closely written document. A short label conveys identity at a glance, while a formal record may need detailed wording, names and procedures.'],imageIds:[1,2]},
+      {id:'records',eyebrow:'Stop 03 · Memorials and archives',title:'How Qing officials wrote, folded and preserved records',paragraphs:['Long manuscripts, folding leaves and scrolls illustrate several ways of presenting official writing. Ink, seals, folds, labels and paper edges tell a story beyond the main text.','One visible title label includes the characters for “Qianlong year eight” and a memorial by Zhili Governor-General Gao Bin. The heading connects an official title and a date to the practice of submitting written reports to the Qing court.','Rows of coloured scroll-like items introduce another display format. Their sequence, wrappers and inscriptions show how documents were arranged and kept as well as read.'],imageIds:[3,4,5,6,7]},
+    ],
+    captions:['Examination-related folding register, with vertical columns of names, ranking and places of origin.','Metal plaques and a carved wooden label on a red display surface; zoom in to see their edges and inscriptions.','A written document displayed alongside a metal identification plaque.','Long vertically written manuscript, with visible ink strokes and paper texture.','Showcase manuscript featuring writing, paper marks and seals.','Display of coloured scroll-like items and their wrappers.','Document title label bearing references to Qianlong year eight and the Zhili Governor-General Gao Bin.','Open folding document with multiple written panels and visible creases.'],
+    view:'Open original photograph',fileLabel:'Original JPG',galleryTitle:'Browse all eight full-resolution photographs',
+    visitTitle:'A rewarding way to explore the exhibition',visit:[['Begin with the displays','Read about the military examination and official ranks before reaching the document cases.'],['Read the register','Look at its ordered ranks, then focus on individual names and places.'],['Inspect the plaques','Compare characters, metal surfaces, decorative borders and fastening holes.'],['Study the records','Open the original photographs and compare dates, title labels, seals and longer handwritten passages.']],
+    relatedTitle:'Explore more of the headquarters',related:[['Inside the headquarters','/inside/','A room-by-room visitor route'],['Main Gate to Main Hall','/inside/entrance-main-hall/','Entrance, map and hall photographs'],['The dungeon exhibit','/inside/dungeon/','Another side of Qing judicial history'],['Architectural scale model','/history/building-evolution/','The compound through historical plans and models']],
+    sourceTitle:'Exhibition context',sourceText:'The museum display and cultural heritage records provide context on military examinations, Qing official documents and the headquarters. ',
+  },
+} as const;
+
+const c = content[locale];
+const allGroups = [...c.sections];
+const imageFor = (index: number) => ({ ...files[index], path: `${imageBase}${files[index].name}`, caption: c.captions[index] });
+---
+<Layout title={c.title} description={c.description} active="/inside/" pageType="Article">
+  <PageHeader eyebrow={c.eyebrow} crumb={c.title} title={c.title} intro={c.intro}>
+    <div class="mt-5 flex flex-wrap gap-2 text-sm">
+      <a href="#exam" class="rounded-full border border-[var(--color-slate-line)] bg-white px-4 py-2 hover:border-[var(--color-brick)]">{isEnglish ? 'Examinations' : isSimplified ? '武科榜单' : '武科榜單'}</a>
+      <a href="#insignia" class="rounded-full border border-[var(--color-slate-line)] bg-white px-4 py-2 hover:border-[var(--color-brick)]">{isEnglish ? 'Plaques' : isSimplified ? '官署牌件' : '官署牌件'}</a>
+      <a href="#records" class="rounded-full border border-[var(--color-slate-line)] bg-white px-4 py-2 hover:border-[var(--color-brick)]">{isEnglish ? 'Memorials' : isSimplified ? '奏折文书' : '奏摺文書'}</a>
+      <a href="#all-photos" class="rounded-full border border-[var(--color-slate-line)] bg-white px-4 py-2 hover:border-[var(--color-brick)]">{isEnglish ? 'All photos' : isSimplified ? '全部原图' : '全部原圖'}</a>
+    </div>
+  </PageHeader>
+
+  <div class="container-page pb-20 pt-12">
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {c.summary.map(([value, label]) => <div class="card p-5"><div class="font-serif text-xl font-bold text-[var(--color-brick)]">{value}</div><p class="mt-2 text-sm leading-6 text-[var(--color-wood-soft)]">{label}</p></div>)}
+    </section>
+
+    <section class="mt-14 grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
+      <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+        <a href={imageFor(0).path} target="_blank" rel="noopener noreferrer" aria-label={c.view}>
+          <img src={imageFor(0).path} alt={c.captions[0]} width={2600} height={4624} loading="eager" decoding="async" class="max-h-[540px] w-full object-contain bg-[var(--color-paper-deep)]" />
+        </a>
+        <figcaption class="p-4 text-sm leading-7 text-[var(--color-wood-soft)]">{c.captions[0]}</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">{c.quick}</p>
+        <ul class="mt-5 space-y-4">
+          {c.hints.map((item, i) => <li class="flex gap-3 leading-8 text-[var(--color-wood-soft)]"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full step-num text-sm">{i+1}</span><span>{item}</span></li>)}
+        </ul>
+        <a href={imageFor(0).path} target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-7">{c.view} ↗</a>
+      </div>
+    </section>
+
+    {allGroups.map((section) => <section id={section.id} class="mt-20 scroll-mt-24">
+      <p class="eyebrow">{section.eyebrow}</p>
+      <h2 class="mt-2 max-w-4xl font-serif text-3xl font-bold text-[var(--color-ink)]">{section.title}</h2>
+      <div class="mt-5 max-w-4xl space-y-4">
+        {section.paragraphs.map((paragraph) => <p class="leading-8 text-[var(--color-wood-soft)]">{paragraph}</p>)}
+      </div>
+      <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {section.imageIds.map((index) => <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <a href={imageFor(index).path} target="_blank" rel="noopener noreferrer" title={c.view}>
+            <img src={imageFor(index).path} width={imageFor(index).width} height={imageFor(index).height} alt={imageFor(index).caption} loading="lazy" decoding="async" class="h-80 w-full object-contain bg-[var(--color-paper-deep)]" />
+          </a>
+          <figcaption class="p-5"><p class="text-sm leading-7 text-[var(--color-wood-soft)]">{imageFor(index).caption}</p><a href={imageFor(index).path} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-[var(--color-brick)] underline underline-offset-4">{c.view} ↗</a></figcaption>
+        </figure>)}
+      </div>
+    </section>)}
+
+    <section id="all-photos" class="mt-20 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.galleryTitle}</h2>
+      <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {files.map((file, i) => <a href={`${imageBase}${file.name}`} target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-xl border border-[var(--color-slate-line)] bg-white hover:border-[var(--color-brick)]">
+          <img src={`${imageBase}${file.name}`} width={file.width} height={file.height} alt={c.captions[i]} loading="lazy" decoding="async" class="h-40 w-full object-contain bg-[var(--color-paper-deep)]" />
+          <span class="block p-3 text-xs font-semibold text-[var(--color-brick)]">{String(i+1).padStart(2,'0')} · {c.fileLabel} ↗</span>
+        </a>)}
+      </div>
+    </section>
+
+    <section class="mt-20 rounded-3xl bg-[var(--color-paper-deep)] p-6 sm:p-9">
+      <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.visitTitle}</h2>
+      <ol class="mt-7 grid gap-4 md:grid-cols-2">{c.visit.map(([title, description],i) => <li class="rounded-2xl bg-white p-5 shadow-[var(--shadow-card)]"><div class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full step-num text-sm">{i+1}</span><h3 class="font-serif text-lg font-bold">{title}</h3></div><p class="mt-3 text-sm leading-7 text-[var(--color-wood-soft)]">{description}</p></li>)}</ol>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.relatedTitle}</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">{c.related.map(([title, path, description]) => <a href={lp(path)} class="card group"><h3 class="font-serif text-xl font-bold group-hover:text-[var(--color-brick)]">{title} →</h3><p class="mt-2 text-sm leading-7">{description}</p></a>)}</div>
+    </section>
+
+    <section class="mt-16 border-t border-[var(--color-slate-line)] pt-8">
+      <h2 class="font-serif text-xl font-bold">{c.sourceTitle}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--color-wood-soft)]">{c.sourceText}</p>
+      <div class="mt-3 flex flex-wrap gap-5 text-sm">
+        <a href="https://kinmen.travel/zh-tw/Travel/Attraction/393" target="_blank" rel="noopener noreferrer" class="text-[var(--color-brick)] underline underline-offset-4">{isEnglish ? 'Kinmen Tourism' : isSimplified ? '金门观光旅游网' : '金門觀光旅遊網'} ↗</a>
+        <a href="https://tcmb.culture.tw/zh-tw/detail?id=19911123000008&indexCode=BOCH_CountryCulture_11" target="_blank" rel="noopener noreferrer" class="text-[var(--color-brick)] underline underline-offset-4">{isEnglish ? 'National Cultural Memory Bank' : isSimplified ? '国家文化记忆库' : '國家文化記憶庫'} ↗</a>
+        <a href={attraction.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--color-brick)] underline underline-offset-4">{isEnglish ? 'Map and directions' : isSimplified ? '地图导航' : '地圖導航'} ↗</a>
+      </div>
+    </section>
+  </div>
+</Layout>
