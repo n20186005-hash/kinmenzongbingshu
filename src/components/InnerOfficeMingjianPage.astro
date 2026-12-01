@@ -1,0 +1,272 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import { attraction } from '../data/site';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props as Props;
+const lp = (path: string) => localizedPath(locale, path);
+const photo = '/photos/inner-office-mingjian-original.jpg';
+
+const copy = {
+  'zh-Hant-TW': {
+    eyebrow: '館內實拍 · 內署明間',
+    crumb: '內署明間',
+    title: '清金門鎮總兵署內署明間：走進總兵與幕僚議事的空間',
+    description: '清金門鎮總兵署內署明間完整參觀指南。用2600×4624原始實拍照片，看「忠誠勤正」匾額、清代總兵與幕僚議事情境、紅色木構與室內空間，附館內位置及參觀路線。',
+    intro: '走過大堂、穿堂再進入內署，眼前換成一場較為內斂的軍政議事：總兵居中而坐，幕僚與侍從在旁，木構梁柱與匾額把場景框在一個緊湊的室內空間。',
+    facts: [['空間名稱','內署明間'], ['展示主題','總兵議事情境'], ['本批實拍','原圖 2600 × 4624'], ['建議搭配','大堂、內署、內宅']],
+    photoTitle: '一張照片，看懂內署明間的場景',
+    photoLead: '照片上方寫著「內署明間」，室內黑底金字匾額從右至左讀作「忠誠勤正」。下方可以看到官員坐席、人物塑像、木格窗與紅磚地面；這是館內重現歷史議事氛圍的情境展示。',
+    photoCaption: '2026年3月館內實拍：清金門鎮總兵署內署明間的總兵議事情境，包含官員及侍從人物塑像、匾額與木構細節。點選圖片查看完整原始照片。',
+    original: '開啟完整原圖 · 2600 × 4624',
+    originalNote: '本圖保留原始 JPG 影像與完整解析度，點開可放大查看匾額、服飾和展陳細節。',
+    functionEyebrow: '官署格局',
+    functionTitle: '內署明間在總兵署裡扮演什麼角色？',
+    functionText: [
+      '總兵署是清代金門的軍事與行政中心。「明間」指一組建築中央較主要的房間；這裡的內署明間展示的是總兵召集幕僚、部屬商議事務的場景。',
+      '參觀動線從頭門、前庭、大堂進入內部，會逐漸從公開的官署空間過渡到議事與起居區。內署明間正好位於這個轉換之中，讓人看見正式升堂之外的日常軍政討論。',
+      '現場的人物、服飾與家具是用來解說歷史生活的展示配置，與保存下來的建築空間一起閱讀，最能看懂這座官署的用途。'
+    ],
+    detailsTitle: '照片裡值得仔細看的五個細節',
+    details: [
+      ['內署明間標示','入口上方的木牌標出空間名稱。參觀時先認這四個字，才能與內署左右次間、內宅明間分清楚。'],
+      ['「忠誠勤正」匾額','黑底金字匾額位於內側上方，是場景的視覺中心。可從正面觀察書法與周圍的格扇花紋。'],
+      ['總兵與幕僚塑像','居中坐著的總兵人物，配合旁側的幕僚、侍從造型，呈現議事情境；這不是當年議事的現場照片。'],
+      ['紅色木樑與花格窗','粗壯的樑柱、橫枋與鏤空格扇構成鮮明的木構層次；光影也讓室內看起來更有深度。'],
+      ['紅色六角磚地坪','由入口一路延伸進內署的地坪，與木作及家具的顏色呼應。觀察它，也能看清參觀者與展示區之間的界線。']
+    ],
+    compareEyebrow: '沿中軸線看官署',
+    compareTitle: '大堂、內署明間、內宅明間有什麼不同？',
+    compare: [
+      ['大堂','位於較前方、面向公開事務的核心廳堂；目前以主持審判等主題呈現官署功能。'],
+      ['內署明間','這一頁的主角。用總兵與部屬議事情境，帶出公務決策與幕僚討論。'],
+      ['內宅明間','再往生活空間看，館內以總兵日常生活情境展現「前衙後宅」的另一面。']
+    ],
+    stepsTitle: '參觀時照這個順序看',
+    steps: [
+      ['從大堂往內走','先理解大堂的公開性，再沿穿堂與內署方向前進。'],
+      ['辨認入口與匾額','找到「內署明間」標示，再抬頭看「忠誠勤正」匾額。'],
+      ['觀察人物的座位關係','從總兵坐席看到旁邊的幕僚與侍從，想像官署如何安排議事空間。'],
+      ['延伸到內宅與展廳','接著看生活展示和清代文書、官服或武職介紹，將人物場景與真實制度連起來。']
+    ],
+    tipsTitle: '現場看展的小提醒',
+    tips: ['這個展間適合在界線外正面觀看，保留其他訪客通行空間。','想拍清楚人物與匾額，可先把相機放穩再拍，不要跨越現場隔離帶。','完整照片可以直接在本站開啟原圖，放大閱讀細節。'],
+    linksTitle: '把內署放進完整參觀路線',
+    links: [['總兵署內部空間總覽','/inside/','從頭門一路找到內署與內宅'],['入口與大堂實拍','/inside/entrance-main-hall/','先看中軸線、大堂與平面圖'],['建築模型與沿革','/history/building-evolution/','對照不同時期的官署格局'],['清代文書與展品','/inside/official-documents/','延伸認識官署文書和武職文化']],
+    directions: '導航到清金門鎮總兵署',
+    source: '金門觀光旅遊網 · 清金門鎮總兵署',
+  },
+  'zh-Hans': {
+    eyebrow: '馆内实拍 · 内署明间',
+    crumb: '内署明间',
+    title: '清金门镇总兵署内署明间：走进总兵与幕僚议事的空间',
+    description: '清金门镇总兵署内署明间参观攻略。用2600×4624原始实拍照片，看“忠诚勤正”匾额、清代总兵与幕僚议事情境、红色木构与室内格局，附参观动线。',
+    intro: '走过大堂、穿堂再进入内署，眼前是一场较为内敛的军政议事：总兵居中而坐，幕僚与侍从在旁，木构梁柱与匾额把场景框在紧凑的室内空间。',
+    facts: [['空间名称','内署明间'], ['展示主题','总兵议事情境'], ['本批实拍','原图 2600 × 4624'], ['建议搭配','大堂、内署、内宅']],
+    photoTitle: '一张照片，看懂内署明间的场景',
+    photoLead: '照片上方写着“内署明间”，室内黑底金字匾额从右到左读作“忠诚勤正”。下面能看到官员座席、人物塑像、木格窗和红砖地面；这是馆内重现历史议事氛围的情境展示。',
+    photoCaption: '2026年3月馆内实拍：清金门镇总兵署内署明间的总兵议事情境，包括官员、侍从人物塑像、匾额和木构细节。点击图片查看完整原始照片。',
+    original: '打开完整原图 · 2600 × 4624',
+    originalNote: '本图保留原始 JPG 文件和完整分辨率，打开后可以放大查看匾额、服饰和展陈细节。',
+    functionEyebrow: '官署格局',
+    functionTitle: '内署明间在总兵署里有什么作用？',
+    functionText: [
+      '总兵署是清代金门的军事与行政中心。“明间”指一组建筑中央较主要的房间；这里的内署明间展示了总兵召集幕僚、部属商议事务的场景。',
+      '参观动线从头门、前庭、大堂进入内部，会逐渐从公开的官署空间过渡到议事与起居区域。内署明间正处于这个转换之中，让游客看到正式升堂之外的日常军政讨论。',
+      '人物、服饰与家具是为说明历史生活而安排的展陈，与保存下来的建筑空间一起欣赏，可以更好地理解这座官署的用途。'
+    ],
+    detailsTitle: '照片中值得细看的五个细节',
+    details: [
+      ['内署明间标示','入口上方的木牌标出空间名称。先认识这四个字，就能和内署左右次间、内宅明间区分。'],
+      ['“忠诚勤正”匾额','黑底金字匾额位于内侧上方，是场景的视觉中心。适合正面观察书法与格扇花纹。'],
+      ['总兵与幕僚塑像','居中坐着的总兵人物，与旁边的幕僚、侍从形象一起呈现议事情境，并不是当年现场的照片。'],
+      ['红色木梁与花格窗','梁柱、横枋和镂空格扇带来丰富的木构层次，光影也让室内更有空间感。'],
+      ['红色六角砖地坪','从入口一直延伸进内署的砖地，与红色木作和家具呼应，也能帮助辨认参观区域与展陈空间。']
+    ],
+    compareEyebrow: '沿中轴线读懂官署',
+    compareTitle: '大堂、内署明间、内宅明间有什么区别？',
+    compare: [
+      ['大堂','位置较前，是处理公开事务的核心厅堂；目前通过主持审判等主题展示官署功能。'],
+      ['内署明间','本页主角。以总兵与部属的议事情境，解释日常公务决策和幕僚讨论。'],
+      ['内宅明间','走向生活空间后，馆内通过总兵日常生活情境，展现“前衙后宅”的另一面。']
+    ],
+    stepsTitle: '到现场可以这样看',
+    steps: [
+      ['从大堂向内走','先了解大堂的公开性质，再沿穿堂往内署方向前进。'],
+      ['找到入口与匾额','辨认“内署明间”标示，再抬头看“忠诚勤正”匾额。'],
+      ['观察人物的座位关系','从总兵座席看到旁边的幕僚与侍从，理解官署的议事布置。'],
+      ['继续参观内宅和展厅','再看生活展示、清代文书、官服与武职介绍，把人物情境和历史制度联系起来。']
+    ],
+    tipsTitle: '参观与拍摄提醒',
+    tips: ['建议在展间边界外观看，给其他游客留出通行空间。','拍照时将手机放稳，不要跨过现场隔离带或触碰人物塑像。','本站照片可以打开完整原图，放大观察展品细节。'],
+    linksTitle: '继续探索总兵署',
+    links: [['馆内空间总览','/inside/','从头门找到内署与内宅'],['入口与大堂实拍','/inside/entrance-main-hall/','看看中轴线、大堂和配置图'],['建筑模型与沿革','/history/building-evolution/','对照不同年代的官署格局'],['清代文书与展品','/inside/official-documents/','继续了解文书和武职文化']],
+    directions: '导航到清金门镇总兵署',
+    source: '金门观光旅游网 · 清金门镇总兵署',
+  },
+  en: {
+    eyebrow: 'On-site photography · Inner Office',
+    crumb: 'Inner Office Main Room',
+    title: 'Inner Office Main Room: The Commander’s Council Scene at Kinmen Military Headquarters',
+    description: 'Explore the Inner Office Main Room (Neishu Mingjian) at Kinmen Military Headquarters with an original 2600×4624 on-site photograph: the Zhongcheng Qinzhen plaque, wax figures, Qing-era council scene, wooden latticework and visitor route.',
+    intro: 'Beyond the public Great Hall, the interior opens onto a quieter council scene: the commander sits at the centre, with officials and attendants nearby, surrounded by red timber beams, decorated latticework and a striking gold-lettered plaque.',
+    facts: [['Room','Inner Office Main Room'],['Exhibit','Commander’s council scene'],['Original photo','2600 × 4624 pixels'],['Explore with','Great Hall and Inner Residence']],
+    photoTitle: 'One photograph, the whole council scene',
+    photoLead: 'The entrance sign reads “內署明間” (Neishu Mingjian). Inside, the black-and-gold plaque reads “忠誠勤正” from right to left. Figure displays, seating, lattice windows and the brick floor recreate the atmosphere of a Qing administrative meeting.',
+    photoCaption: 'On-site photograph from March 2026: the recreated council scene in the Inner Office Main Room, with official and attendant figures, decorative plaques and timberwork. Open the full-size original image for details.',
+    original: 'Open original photograph · 2600 × 4624',
+    originalNote: 'The original JPG is provided at its full resolution, without resizing or recompression. Zoom in to examine the clothing, inscriptions and room details.',
+    functionEyebrow: 'How the compound worked',
+    functionTitle: 'What was the Inner Office Main Room used for?',
+    functionText: [
+      'The headquarters was a centre of Qing military and local administration in Kinmen. “Mingjian” refers to the principal central bay of a building; here the exhibit portrays the commander meeting officers and advisers to discuss affairs.',
+      'The route from the main gate, courtyard and Great Hall moves gradually from public administration into meeting and residential quarters. The Inner Office Main Room helps explain the work that took place beyond formal public hearings.',
+      'The figures, garments and furnishings are museum reconstructions that interpret daily official life. Viewed alongside the surviving architecture, they make the building’s administrative role easier to understand.'
+    ],
+    detailsTitle: 'Five features worth a closer look',
+    details: [
+      ['The room nameplate','The wooden sign above the doorway identifies Neishu Mingjian, helping visitors distinguish it from the side rooms and the main room of the residence.'],
+      ['The “Zhongcheng Qinzhen” plaque','Four gold characters on a black background form a focal point. Notice the surrounding carved and openwork timber screens.'],
+      ['Commander and adviser figures','The seated commander and accompanying officials and attendants form a reconstructed council scene, not a photograph of a historical meeting.'],
+      ['Red beams and latticework','Timber columns, beams and patterned window panels give the space depth, particularly where the lighting catches their textures.'],
+      ['Hexagonal red floor tiles','The tiled floor ties the doorway to the display area and helps orient visitors within the room.']
+    ],
+    compareEyebrow: 'Reading the axial plan',
+    compareTitle: 'Great Hall, Inner Office and Inner Residence: what changes?',
+    compare: [
+      ['Great Hall','The more public official hall, where the exhibition presents formal administration and judgment scenes.'],
+      ['Inner Office Main Room','The subject of this guide, showing an internal discussion between the commander and his staff.'],
+      ['Inner Residence Main Room','The more domestic part of the compound, with displays of the commander’s everyday life.']
+    ],
+    stepsTitle: 'A simple way to visit',
+    steps: [
+      ['Start at the Great Hall','Understand its public function before continuing through the passage hall.'],
+      ['Find the room signs','Locate the Neishu Mingjian nameplate and the Zhongcheng Qinzhen plaque above the scene.'],
+      ['Read the figure arrangement','Observe where the commander, advisers and attendants are placed in the recreated meeting.'],
+      ['Continue toward the residence','Compare domestic displays with the archival documents, uniforms and military-rank interpretation elsewhere on site.']
+    ],
+    tipsTitle: 'Practical tips for visiting and photography',
+    tips: ['View the figures from the designated visitor area and leave space for others.','Hold your phone steady for lettering and clothing details; remain behind the display barrier.','Open the full-resolution original photograph on this page whenever you want a closer look.'],
+    linksTitle: 'Continue through the historic compound',
+    links: [['All interior spaces','/inside/','Locate the Inner Office and surrounding rooms'],['Main Gate to Great Hall','/inside/entrance-main-hall/','See the building’s central approach'],['Architecture and scale model','/history/building-evolution/','Compare the compound across periods'],['Documents and artefacts','/inside/official-documents/','Explore Qing official records and military culture']],
+    directions: 'Get directions to Kinmen Military Headquarters',
+    source: 'Kinmen official tourism · Attraction details',
+  }
+} as const;
+const c = copy[locale];
+const photoAlt = locale === 'en'
+  ? 'Original on-site photograph of Neishu Mingjian: seated Qing commander figure, accompanying officials, red wooden beams and golden plaque'
+  : locale === 'zh-Hans'
+    ? '清金门镇总兵署内署明间实拍：总兵与幕僚议事情境、忠诚勤正匾额、红色梁柱及六角砖地面'
+    : '清金門鎮總兵署內署明間實拍：總兵與幕僚議事情境、忠誠勤正匾額、紅色樑柱與六角磚地面';
+---
+
+<Layout title={c.title} description={c.description} active="/inside/" pageType="Article">
+  <PageHeader eyebrow={c.eyebrow} crumb={c.crumb} title={c.title} intro={c.intro}>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="#photo" class="btn btn-primary">{c.photoTitle} ↓</a>
+      <a href={lp('/inside/')} class="btn btn-secondary">{locale === 'en' ? 'Explore interior rooms' : locale === 'zh-Hans' ? '查看馆内空间' : '查看館內空間'} →</a>
+    </div>
+  </PageHeader>
+
+  <div class="container-page py-12">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {c.facts.map(([label, value]) => (
+        <div class="card p-4">
+          <div class="text-xs text-[var(--color-slate)]">{label}</div>
+          <div class="mt-2 font-serif text-base font-bold text-[var(--color-ink)]">{value}</div>
+        </div>
+      ))}
+    </div>
+
+    <section id="photo" class="mt-14 scroll-mt-24">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{c.photoTitle}</h2>
+      <p class="mt-4 max-w-3xl leading-8 text-[var(--color-wood-soft)]">{c.photoLead}</p>
+      <figure class="mt-8 overflow-hidden rounded-3xl border border-[var(--color-slate-line)] bg-white shadow-[var(--shadow-card)]">
+        <a href={photo} target="_blank" rel="noopener noreferrer" class="block bg-[var(--color-paper-deep)]" aria-label={c.original}>
+          <img src={photo} alt={photoAlt} width="2600" height="4624" fetchpriority="high" loading="eager" decoding="async" class="mx-auto block h-auto w-full max-w-[830px] object-contain" />
+        </a>
+        <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{c.photoCaption}</figcaption>
+      </figure>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <a href={photo} target="_blank" rel="noopener noreferrer" class="btn btn-primary">{c.original} ↗</a>
+        <p class="max-w-xl text-sm leading-7 text-[var(--color-wood-soft)]">{c.originalNote}</p>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <p class="eyebrow">{c.functionEyebrow}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{c.functionTitle}</h2>
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+        {c.functionText.map((paragraph) => <p class="card text-sm leading-8 text-[var(--color-wood-soft)]">{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.detailsTitle}</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {c.details.map(([title, detail], index) => (
+          <article class="rounded-2xl border border-[var(--color-slate-line)] bg-white p-6 shadow-[var(--shadow-card)]">
+            <div class="text-sm font-bold text-[var(--color-brick)]">{String(index + 1).padStart(2, '0')}</div>
+            <h3 class="mt-2 font-serif text-xl font-bold text-[var(--color-ink)]">{title}</h3>
+            <p class="mt-3 text-sm leading-7 text-[var(--color-wood-soft)]">{detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-20 rounded-3xl bg-[var(--color-paper-deep)] p-6 sm:p-8">
+      <p class="eyebrow">{c.compareEyebrow}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold">{c.compareTitle}</h2>
+      <div class="mt-7 grid gap-4 lg:grid-cols-3">
+        {c.compare.map(([name, detail], index) => (
+          <article class="rounded-2xl bg-white p-5 shadow-[var(--shadow-card)]">
+            <span class="text-xs font-bold text-[var(--color-brick)]">0{index + 1}</span>
+            <h3 class="mt-2 font-serif text-xl font-bold">{name}</h3>
+            <p class="mt-3 text-sm leading-7">{detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold">{c.stepsTitle}</h2>
+      <ol class="mt-6 grid gap-4 md:grid-cols-2">
+        {c.steps.map(([title, detail], index) => (
+          <li class="card flex gap-4">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full step-num text-sm font-bold">{index + 1}</span>
+            <div>
+              <h3 class="font-serif text-lg font-bold">{title}</h3>
+              <p class="mt-2 text-sm leading-7">{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-8 rounded-2xl border border-[var(--color-slate-line)] bg-white p-6">
+        <h3 class="font-serif text-xl font-bold">{c.tipsTitle}</h3>
+        <ul class="mt-4 space-y-2">
+          {c.tips.map((item) => <li class="flex gap-3 text-sm leading-7 text-[var(--color-wood-soft)]"><span class="text-[var(--color-brick)]">●</span><span>{item}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold">{c.linksTitle}</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {c.links.map(([title, path, detail]) => (
+          <a class="card group" href={lp(path)}>
+            <h3 class="font-serif text-xl font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brick)]">{title} →</h3>
+            <p class="mt-3 text-sm leading-7">{detail}</p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={attraction.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">{c.directions} ↗</a>
+        <a href={attraction.govtTourismUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">{c.source} ↗</a>
+      </div>
+    </section>
+  </div>
+</Layout>
