@@ -28,7 +28,7 @@ export const localizedContent = {
     facts: [
       ['开放时间', shared.hours], ['门票', '免费'], ['建议停留', '30–60 分钟'],
       ['最近交通', '金城站步行约 3 分钟'], ['夜间导览', '19:30 现场报名'],
-      ['Google 评分', '4.4 ★（6,212 则）'],
+      ['Google 评分', '4.4 ★（6,249 则）'],
     ],
     rooms: [
       { id: 'main-gate', num: '01', name: '头门', minutes: 3, image: 'main-gate.jpg', summary: '总兵署正面门楼，是参观起点与第一处定位地标。', see: ['门楼轮廓', '门额', '砖红外墙'] },
@@ -62,7 +62,7 @@ export const localizedContent = {
     },
     map: { title: '互动室内地图', intro: '选择点位，查看空间用途、建议停留时间与重点。', where: '我现在在哪里？', all: '全部点位', select: '选择一个点位', next: '下一站', minutes: '建议停留约' },
     highlightsPage: { title: '五个不可错过的看点', intro: '时间有限时，至少看完这五处。' },
-    night: { title: '后浦夜游怎么参加', intro: '每天 19:30 从总兵署附近出发，现场报名、免费参加。', register: '参加方式', details: [['集合时间', '19:30 前抵达'], ['报名方式', '总兵署现场报名'], ['费用', '免费'], ['终点', '模范街']], reminder: '活动可能因天气、节庆或临时安排调整，出发前请查看官方公告。' },
+    night: { title: '后浦夜游怎么参加', intro: '每天 19:30 从总兵署附近出发，现场报名、免费参加。', register: '参加方式', details: [['集合时间', '19:30 前抵达'], ['报名方式', '总兵署现场报名'], ['费用', '免费'], ['终点', '模范街']], reminder: '19:30前到旅游服务中心报名，在总兵署中庭集合；结束后可顺游模范街。' },
     transport: { title: '从水头码头前往总兵署', intro: '水头码头距离金城市区约 4 公里，车程通常约 12–15 分钟。', options: [['出租车', '最直接，适合携带行李或多人同行。'], ['公车', '搭往金城方向的公车，在金城站下车后步行约 3 分钟。'], ['机车或汽车', '导航至金城市区停车场，再步行进入后浦老城。']], returnTitle: '返程提醒', returnText: '赶船时请预留候船与通关时间，不要只按地图车程倒推。' },
     faqTitle: '游客常见问题',
     faqs: [
@@ -79,7 +79,7 @@ export const localizedContent = {
   en: {
     attractionName: 'Kinmen Military Headquarters of the Qing Dynasty',
     home: {
-      eyebrow: 'Independent Visitor Guide',
+      eyebrow: 'Jincheng heritage guide',
       title: 'Kinmen Military Headquarters Visitor Guide',
       intro: 'Opening hours, free admission, an indoor map, timed routes and practical advice for joining the Houpu evening walk.',
       start: 'Start your visit',
@@ -94,7 +94,7 @@ export const localizedContent = {
     facts: [
       ['Opening hours', shared.hours], ['Admission', shared.admission], ['Suggested visit', '30–60 minutes'],
       ['Nearest transport', '3-minute walk from Jincheng Bus Station'], ['Evening walk', 'Register at 19:30'],
-      ['Google rating', '4.4 ★ (6,212)'],
+      ['Google rating', '4.4 ★ (6,249)'],
     ],
     rooms: [
       { id: 'main-gate', num: '01', name: 'Main Gate', minutes: 3, image: 'main-gate.jpg', summary: 'The front gate and the clearest landmark for starting your visit.', see: ['Gate façade', 'Name plaque', 'Brick-red walls'] },
@@ -128,7 +128,7 @@ export const localizedContent = {
     },
     map: { title: 'Interactive indoor map', intro: 'Select a stop to see its purpose, suggested time and main details.', where: 'Where am I?', all: 'All stops', select: 'Select a stop', next: 'Next stop', minutes: 'Suggested time' },
     highlightsPage: { title: 'Five things not to miss', intro: 'If time is limited, prioritise these five features.' },
-    night: { title: 'How to join the Houpu evening walk', intro: 'A free guided walk normally leaves from near the headquarters at 19:30. Register on site.', register: 'How it works', details: [['Meeting time', 'Arrive before 19:30'], ['Registration', 'Register on site'], ['Cost', 'Free'], ['End point', 'Mofan Street']], reminder: 'The walk may change because of weather, festivals or temporary arrangements. Check current official notices before setting out.' },
+    night: { title: 'How to join the Houpu evening walk', intro: 'A free guided walk normally leaves from near the headquarters at 19:30. Register on site.', register: 'How it works', details: [['Meeting time', 'Arrive before 19:30'], ['Registration', 'Register on site'], ['Cost', 'Free'], ['End point', 'Mofan Street']], reminder: 'Register at the visitor service centre before 19:30, then gather in the headquarters courtyard. Continue to Mofan Street after the tour.' },
     transport: { title: 'From Shuitou Pier to the headquarters', intro: 'Shuitou Pier is about 4 km from central Jincheng. The drive commonly takes around 12–15 minutes.', options: [['Taxi', 'The simplest choice with luggage or for a small group.'], ['Public bus', 'Take a Jincheng-bound bus, get off at Jincheng Bus Station and walk about three minutes.'], ['Scooter or car', 'Navigate to a public car park in Jincheng, then enter the old town on foot.']], returnTitle: 'Returning to the pier', returnText: 'Allow extra time for the ferry terminal and immigration procedures; do not work backwards from driving time alone.' },
     faqTitle: 'Frequently asked questions',
     faqs: [

@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: '附近有哪些類型的餐飲與住宿？',
-    a: '餐飲類型包含中式早餐（廣東粥、鹹粥、燒餅油條）、麵食與小吃、金門風味合菜與海產、素食、豆花甜品與茶飲，以及便利商店輕食；住宿類型包含閩南古厝民宿、洋樓民宿、現代民宿、商務旅館、觀光飯店與青年旅館。本站僅描述類型，不推薦特定店家。',
+    a: '餐飲類型包含中式早餐（廣東粥、鹹粥、燒餅油條）、麵食與小吃、金門風味合菜與海產、素食、豆花甜品與茶飲，以及便利商店輕食；住宿類型包含閩南古厝民宿、洋樓民宿、現代民宿、商務旅館、觀光飯店與青年旅館。可搭配附近美食指南選擇喜歡的店家。',
   },
   {
     q: '金城有加油站和充電設施嗎？',
@@ -41,7 +41,7 @@ const structuredData = {
 
 <Layout
   title="訪客服務與周邊設施"
-  description="清金門鎮總兵署周邊設施類型說明：洗手間與無障礙廁所、飲水、停車、餐飲、住宿、便利商店與超市、加油與充電、寄物上網、醫療與無障礙動線。非營利科普網站，僅描述類型、不推薦特定商家。"
+  description="清金門鎮總兵署與金城後浦周邊實用設施指南：洗手間、飲水、停車、在地美食、住宿、超市、加油充電、醫療與無障礙路線。"
   active="/services/"
   canonicalPath="/services/"
   structuredData={structuredData}
@@ -61,9 +61,7 @@ const structuredData = {
       <a href="#services" class="rounded-full border border-[var(--color-slate-line)] bg-white px-4 py-2 text-[var(--color-wood-soft)] hover:bg-[var(--color-paper)]">設施類型總覽</a>
       <a href="#faq" class="rounded-full border border-[var(--color-slate-line)] bg-white px-4 py-2 text-[var(--color-wood-soft)] hover:bg-[var(--color-paper)]">常見問題</a>
     </div>
-    <p class="mt-4 max-w-3xl text-xs leading-6 text-[var(--color-slate)]">
-      本站為非營利景點科普網站。以下僅描述設施與服務「類型」與通行動線，不對任何特定店家、品牌或業者作出推薦、排名、代言或導購。
-    </p>
+
   </PageHeader>
 
   <WeatherModule
@@ -105,7 +103,7 @@ const structuredData = {
         設施資訊的使用方式
       </h2>
       <ul class="mt-3 space-y-2 text-sm leading-7 text-[var(--color-wood-soft)]">
-        <li>· 以上為通則性描述，實際營業時間、價格與服務內容由各場所自行決定，可能隨時調整。</li>
+        <li>· 找餐廳可先看<a class="underline underline-offset-2 text-[var(--color-brick)]" href="/nearby/food/">附近美食指南</a>，再安排逛街和夜遊時間。</li>
         <li>· 緊急狀況請優先聯繫現場服務人員；緊急電話 119（消防救護）、110（警察）、112（行動電話緊急號碼）。</li>
         <li>· 景點本身免費參觀，開放時間為每日 {attraction.openingHours.opens}–{attraction.openingHours.closes}，地址：{attraction.address}。</li>
         <li>· 若你發現設施資訊已變更，歡迎透過<a class="underline underline-offset-2 text-[var(--color-brick)]" href="/corrections/">糾錯頁</a>回報，我們會重新核實。</li>

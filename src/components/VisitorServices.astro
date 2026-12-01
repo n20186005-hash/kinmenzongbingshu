@@ -100,9 +100,9 @@ const items: ServiceItem[] = [
       t('便利商店輕食與超市熟食', '便利商店轻食与超市熟食', 'Convenience-store light meals and supermarket deli counters'),
     ],
     note: t(
-      '老街店家多為小型家族經營，營業時段集中在中午與傍晚，部分店家每週固定公休。本頁僅描述餐飲類型，不推薦特定店家。',
-      '老街店家多为小型家族经营，营业时段集中在中午与傍晚，部分店家每周固定公休。本页仅描述餐饮类型，不推荐特定店家。',
-      'Most places are small family businesses open around midday and early evening, with a weekly rest day. We describe categories only and never endorse a particular shop.',
+      '老街店家多為小型家族經營，營業時段集中在中午與傍晚，部分店家每週固定公休。想找實際店家，可搭配附近美食指南安排。',
+      '老街店家多为小型家族经营，营业时段集中在中午与傍晚，部分店家每周固定公休。想找实际店家，可以搭配附近美食指南安排。',
+      'Most places are small family businesses open around midday and early evening, with a weekly rest day. Explore the nearby food guide to choose a place that fits your plans.',
     ),
   },
   {
@@ -216,9 +216,9 @@ const servicesHref = localizedPath(locale, '/services/');
 
   <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--color-wood-soft)]">
     {t(
-      '以下依「設施類型」整理遊客最常詢問的資訊：洗手間、飲水、停車、餐飲、住宿、便利商店與超市、加油與充電、寄物上網、醫療與無障礙設施。內容為通則描述，不涉及特定商家的推薦或排名。',
-      '以下依「设施类型」整理游客最常询问的资讯：洗手间、饮水、停车、餐饮、住宿、便利商店与超市、加油与充电、寄物上网、医疗与无障碍设施。内容为通则描述，不涉及特定商家的推荐或排名。',
-      'The information below is organised by facility type and covers what visitors ask about most: toilets, drinking water, parking, food, lodging, shops, fuel and charging, luggage and connectivity, medical care and accessibility. It describes categories only — no specific business is recommended or ranked.',
+      '以下依「設施類型」整理遊客最常詢問的資訊：洗手間、飲水、停車、餐飲、住宿、便利商店與超市、加油與充電、寄物上網、醫療與無障礙設施。適合搭配附近美食與交通頁一起規劃。',
+      '以下依「设施类型」整理游客最常询问的资讯：洗手间、饮水、停车、餐饮、住宿、便利商店与超市、加油与充电、寄物上网、医疗与无障碍设施。适合搭配附近美食和交通页一起规划。',
+      'The information below is organised by facility type and covers what visitors ask about most: toilets, drinking water, parking, food, lodging, shops, fuel and charging, luggage and connectivity, medical care and accessibility. Use the nearby food and transport guides to plan your visit.',
     )}
   </p>
 
@@ -246,15 +246,5 @@ const servicesHref = localizedPath(locale, '/services/');
     ))}
   </div>
 
-  <div class="mt-6 rounded-2xl border border-[var(--color-slate-line)] bg-[var(--color-paper-deep)] px-5 py-4">
-    <p class="text-xs leading-6 text-[var(--color-wood-soft)]">
-      <strong class="text-[var(--color-wood)]">{t('編輯中立聲明', '编辑中立声明', 'Editorial neutrality')}</strong>
-      {' '}
-      {t(
-        '本站為非營利景點科普網站，僅描述設施與服務「類型」與通則動線，不對任何特定店家、品牌或業者作出推薦、排名、代言或導購。營業時間、價格、庫存與服務內容可能變動，請以現場公告與官方資訊為準。',
-        '本站为非营利景点科普网站，仅描述设施与服务「类型」与通则动线，不对任何特定店家、品牌或业者作出推荐、排名、代言或导购。营业时间、价格、库存与服务内容可能变动，请以现场公告与官方资讯为准。',
-        'This is a non-profit educational site. It describes facility and service categories and general wayfinding only, and does not recommend, rank, endorse or sell on behalf of any specific business or brand. Hours, prices, stock and service details change — always check on-site notices and official information.',
-      )}
-    </p>
-  </div>
+  <p class="mt-6 text-sm leading-7 text-[var(--color-wood-soft)]">{t('夜遊前可以先在附近用餐、補充飲水，晚間返程留意交通班次。', '夜游前可以先在附近用餐、补充饮水，晚间返程留意交通班次。', 'Have dinner and refill your water before the walk, and plan your return after dark.')}</p>
 </section>
