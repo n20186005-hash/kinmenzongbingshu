@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import OnsiteNightTourNotice from '../../components/OnsiteNightTourNotice.astro';
 import FaqBlock from '../../components/FaqBlock.astro';
 import { faqPageLd } from '../../lib/faq';
 import { attraction, nightWalk } from '../../data/site';
@@ -17,7 +18,7 @@ const schedule = [
 const faqs = [
   { q: '後浦夜遊需要事先預約嗎？', a: '不需要提前預約，採現場報名。建議 19:20 左右回到總兵署，向現場人員確認當晚的報名位置。' },
   { q: '後浦夜遊要收費嗎？', a: '免費參加，並提供解說。若遇節慶或特別活動而調整，以官方與現場公告為準。' },
-  { q: '夜遊從哪裡出發？', a: `集合與報名都在清金門鎮總兵署（${attraction.address}）一帶；實際集合位置請以現場公告為準，也可先致電 ${attraction.phone} 確認。` },
+  { q: '夜遊從哪裡出發？', a: `在清金門鎮總兵署（${attraction.address}）的旅遊服務中心辦理現場報名，19:30 於總兵署中庭集合；活動以現場公告為準，諮詢 ${attraction.phone}。` },
   { q: '下雨還會舉辦嗎？', a: '小雨不一定停辦，但強風或大雨可能調整路線甚至取消。出發前請再次確認當日是否舉辦，並攜帶雨具。' },
   { q: '夜遊的終點在哪裡？回程方便嗎？', a: '終點為模範街，仍位於後浦核心區，步行即可返回總兵署或金城車站；實際停靠點與時間依當晚帶隊安排調整。' },
   { q: '可以拍照嗎？', a: '一般路線可以拍照，但請尊重住戶與其他參加者，夜間避免使用強光直射他人與廟宇神龕。' },
@@ -25,7 +26,7 @@ const faqs = [
 ];
 const faqLd = faqPageLd(faqs);
 ---
-<Layout title="金門總兵署夜間導覽｜後浦夜遊 19:30 免費現場報名" description="金門總兵署夜間導覽（後浦美麗小鎮之旅）：目前公開資訊為每日 19:30 在清金門鎮總兵署一帶現場報名、免費解說，路線走訪後浦並抵達模範街。含集合地點、路線、雨天與返程提醒。" active="/houpu-night-walk/" structuredData={faqLd}>
+<Layout title="金門總兵署夜間導覽｜後浦夜遊 19:30 免費現場報名" description="免費夜遊後浦美麗小鎮：現場實拍告示記錄每日19:30–22:00、旅遊服務中心報名、清金門鎮總兵署中庭集合。附13處官方路線站點、導覽重點、交通與FAQ。" active="/houpu-night-walk/" structuredData={faqLd}>
   <PageHeader eyebrow="金門總兵署夜間導覽 · 後浦夜遊" crumb="後浦夜遊"
     title="金門總兵署夜間導覽：後浦夜遊怎麼參加"
     intro={nightWalk.note} />
@@ -34,18 +35,20 @@ const faqLd = faqPageLd(faqs);
       <div class="lg:col-span-2">
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">集合時間</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">每日 {nightWalk.time}</div></div>
-          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">集合地點</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">總兵署（現場報名）</div></div>
-          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">報名方式</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">現場報名</div></div>
+          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">集合地點</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">總兵署中庭</div></div>
+          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">報名方式</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">旅遊服務中心</div></div>
           <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">費用</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">免費</div></div>
-          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">步行距離</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">{nightWalk.distance}</div></div>
-          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">步行時間</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">{nightWalk.duration}</div></div>
+          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">活動形式</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">{nightWalk.distance}</div></div>
+          <div class="card p-4"><div class="text-xs text-[var(--color-slate)]">現場公告時段</div><div class="mt-1 font-serif text-lg font-bold text-[var(--color-ink)]">{nightWalk.duration}</div></div>
         </div>
 
         <p class="mt-4 text-sm leading-7 text-[var(--color-wood-soft)]">
           現場確認：<a href={`tel:${attraction.phone.replace(/[^0-9+]/g, '')}`} class="font-semibold text-[var(--color-brick)] underline">{attraction.phone}</a>（清金門鎮總兵署），地址 {attraction.address}。
         </p>
 
-        <h2 class="mt-10 font-serif text-2xl font-bold text-[var(--color-ink)]">路線怎麼走</h2>
+        <OnsiteNightTourNotice locale="zh-Hant-TW" />
+
+        <h2 class="mt-10 font-serif text-2xl font-bold text-[var(--color-ink)]">13站官方路線怎麼走</h2>
         <ol class="mt-5 space-y-3 border-l-2 border-[var(--color-slate-line)] pl-6">
           {nightWalk.stops.map((s, i) => (
             <li class="relative">
@@ -54,6 +57,23 @@ const faqLd = faqPageLd(faqs);
             </li>
           ))}
         </ol>
+
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold text-[var(--color-ink)]">沿途看什麼：讀懂後浦的六段故事</h2>
+          <p class="mt-3 text-sm leading-7">這條路線不只是逛老街，而是從清代軍政官署出發，走過武將宅第、教育空間、宗族信仰、僑鄉建築，最後抵達模範街。以下是對照官方路線的看點整理。</p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            {[
+              ['清金門鎮總兵署', '起點先從武衙門的頭門、大堂及前衙後宅格局，理解金門的清代軍政歷史。'],
+              ['將軍第與陳氏宗祠', '武將宅第與宗族空間並列，從家族、官職與地方社會的角度看後浦。'],
+              ['浯江書院（朱子祠）', '書院與朱子信仰是後浦崇文傳統的線索，也是夜遊的文化解說重點。'],
+              ['內外武廟、浯島城隍廟', '走讀廟宇與街巷，觀察金城居民的信仰、祭典與社區記憶。'],
+              ['陳詩吟洋樓、奎閣與節孝坊', '從洋樓的僑鄉建築語彙，轉向奎閣與邱良功母節孝坊的文化象徵。'],
+              ['靈濟古寺、模範街', '收在歷史街區與紅磚街廓，夜裡的街燈讓建築細節更容易被留意。'],
+            ].map(([title, note]) => (
+              <article class="card p-5"><h3 class="font-serif text-lg font-bold text-[var(--color-ink)]">{title}</h3><p class="mt-2 text-sm leading-7">{note}</p></article>
+            ))}
+          </div>
+        </section>
 
         <h2 class="mt-10 font-serif text-2xl font-bold text-[var(--color-ink)]">建議的一晚怎麼安排</h2>
         <div class="mt-5 space-y-3">
@@ -78,7 +98,7 @@ const faqLd = faqPageLd(faqs);
         <div class="card">
           <span class="tag tag-check">出發前再次確認</span>
           <p class="mt-3 text-sm leading-7 text-[var(--color-wood-soft)]">
-            夜遊為現場報名活動，實際時間可能因天氣或節慶調整。出發前請再次確認當日是否舉辦。
+            現場告示時段為每日 19:30–22:00；天候及節慶安排依當日公告。建議於 19:20 左右抵達，先完成報名。
           </p>
         </div>
         <div class="card">

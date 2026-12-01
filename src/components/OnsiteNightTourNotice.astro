@@ -1,0 +1,71 @@
+---
+type Locale = 'zh-Hant-TW' | 'zh-Hans' | 'en';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const labels = {
+  'zh-Hant-TW': {
+    eyebrow: '現場實拍 × 官方導覽', title: '從這張現場告示開始，找到夜遊集合點',
+    intro: '總兵署內的「免費導覽遊程」告示，把夜遊後浦美麗小鎮的時段、報名位置與集合點寫得很清楚。先到旅遊服務中心報名，再於總兵署中庭集合，19:30 準時展開老城夜行。',
+    photo: '清金門鎮總兵署現場拍攝的「免費導覽遊程・夜遊後浦美麗小鎮」告示，顯示每日19:30–22:00、旅遊服務中心報名、總兵署中庭集合。',
+    caption: '現場照片｜總兵署內的夜遊導覽告示。照片記錄的是現場公告內容，行前請以當日資訊為準。',
+    facts: [['活動時間', '每日 19:30–22:00'], ['報名地點', '旅遊服務中心'], ['報到時間', '19:30（建議19:20抵達）'], ['集合地點', '清金門鎮總兵署中庭'], ['費用', '免費'], ['形式', '解說員帶隊步行']],
+    guidance: '如何參加', steps: ['沿浯江街來到總兵署，先找旅遊服務中心辦理現場報名。', '建議提早約10分鐘抵達，為找位置與向工作人員詢問預留時間。', '19:30 到總兵署中庭集合，跟隨導覽員走入後浦老街。', '現場告示列出19:30–22:00時段；終點參考模範街，預留回程時間。'],
+    evidence: '官方金門觀光旅遊網亦公布每日19:30總兵署現場報名、全程免費，並提供完整路線。2026年8月的縣府報導記錄了約兩個半小時的夜遊走讀。',
+    official: '官方「後浦美麗小鎮之旅」', report: '金門縣政府・夜遊報導',
+  },
+  'zh-Hans': {
+    eyebrow: '现场实拍 × 官方导览', title: '看懂现场告示，找到夜游集合点',
+    intro: '总兵署内的“免费导览游程”告示，清楚写明后浦夜游的活动时段、报名地点和集合位置。先在旅游服务中心报名，再到总兵署中庭集合，19:30跟随解说员走进老城。',
+    photo: '清金门镇总兵署现场拍摄的免费夜游告示：每日19:30–22:00、旅游服务中心报名、总兵署中庭集合。',
+    caption: '现场照片｜总兵署内的夜游报名告示，记录现场公布的时段与位置。',
+    facts: [['活动时间', '每日 19:30–22:00'], ['报名地点', '旅游服务中心'], ['报到时间', '19:30（建议19:20抵达）'], ['集合地点', '清金门镇总兵署中庭'], ['费用', '免费'], ['形式', '解说员带队步行']],
+    guidance: '怎么参加', steps: ['到浯江街的总兵署，在旅游服务中心现场报名。', '建议提前10分钟抵达，留出找位置和向工作人员询问的时间。', '19:30到总兵署中庭集合，跟随导览员出发。', '现场告示列出的活动时段为19:30–22:00；终点参考模范街，提前安排返程。'],
+    evidence: '金门官方旅游网站也公布每日19:30在总兵署现场报名，全程免费。2026年8月的县政府报道介绍了一次约两个半小时的后浦夜间步行导览。',
+    official: '金门官方：后浦美丽小镇之旅', report: '金门县政府：夜游报道',
+  },
+  en: {
+    eyebrow: 'On-site photo × Official itinerary', title: 'Where to register and meet for the free night walk',
+    intro: 'The sign photographed inside the Qing-era Kinmen Military Headquarters specifies the evening tour hours, registration desk and meeting point. Register at the visitor service centre, then meet in the headquarters courtyard for the 19:30 departure.',
+    photo: 'Photo of the Houpu free guided night-tour notice inside Kinmen Military Headquarters: daily 19:30–22:00, registration at visitor service centre and meeting in the courtyard.',
+    caption: 'Original on-site photograph of the tour notice inside the headquarters. Check the information posted on your visiting day.',
+    facts: [['Tour window', 'Daily 19:30–22:00'], ['Registration', 'Visitor service centre'], ['Check-in', '19:30 (arrive around 19:20)'], ['Meeting point', 'Headquarters courtyard'], ['Price', 'Free'], ['Format', 'Guided walking tour']],
+    guidance: 'How to join', steps: ['Enter the headquarters on Wujiang Street and register in person at the visitor service centre.', 'Arrive around 10 minutes early to locate the registration desk.', 'Meet in the headquarters courtyard at 19:30 and follow the guide through old Houpu.', 'The photographed sign lists 19:30–22:00; the published route ends near Mofan Street, so plan your return.'],
+    evidence: 'Kinmen’s official tourism website also confirms free, on-site registration at 19:30. An August 2026 county-government feature describes a tour lasting about two and a half hours.',
+    official: 'Official Houpu town walk', report: 'Kinmen County Government report',
+  },
+}[locale];
+---
+<section id="onsite-night-walk-notice" class="mt-10 rounded-3xl border border-[var(--color-slate-line)] bg-[var(--color-paper-deep)] p-5 sm:p-8">
+  <p class="eyebrow">{labels.eyebrow}</p>
+  <h2 class="mt-2 font-serif text-2xl font-bold text-[var(--color-ink)]">{labels.title}</h2>
+  <p class="mt-3 leading-8 text-[var(--color-wood)]">{labels.intro}</p>
+  <div class="mt-6 grid items-start gap-6 lg:grid-cols-2">
+    <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+      <a href="/photos/houpu-night-tour-onsite-sign.webp" target="_blank" rel="noopener" aria-label={labels.photo}>
+        <img src="/photos/houpu-night-tour-onsite-sign.webp" alt={labels.photo} width="440" height="247" loading="lazy" decoding="async" class="w-full object-cover" />
+      </a>
+      <figcaption class="px-4 py-3 text-xs leading-6 text-[var(--color-wood-soft)]">{labels.caption}</figcaption>
+    </figure>
+    <dl class="grid gap-3 sm:grid-cols-2">
+      {labels.facts.map(([key, value]) => (
+        <div class="rounded-xl bg-white px-4 py-3 shadow-[var(--shadow-card)]">
+          <dt class="text-xs text-[var(--color-slate)]">{key}</dt>
+          <dd class="mt-1 font-semibold leading-6 text-[var(--color-ink)]">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <h3 class="mt-8 font-serif text-xl font-semibold text-[var(--color-ink)]">{labels.guidance}</h3>
+  <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+    {labels.steps.map((step, index) => (
+      <li class="flex gap-3 rounded-xl bg-white p-4 text-sm leading-7 shadow-[var(--shadow-card)]">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full step-num font-bold">{index + 1}</span><span>{step}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-6 text-sm leading-7 text-[var(--color-wood-soft)]">{labels.evidence}</p>
+  <div class="mt-3 flex flex-wrap gap-4 text-sm">
+    <a class="font-semibold text-[var(--color-brick)] underline" href="https://kinmen.travel/zh-tw/discover/tour/22" target="_blank" rel="noopener">{labels.official} ↗</a>
+    <a class="font-semibold text-[var(--color-brick)] underline" href="https://www.kinmen.gov.tw/News_Content2.aspx?n=98E3CA7358C89100&s=D0F38FB83541616A&sms=BF7D6D478B935644" target="_blank" rel="noopener">{labels.report} ↗</a>
+  </div>
+</section>

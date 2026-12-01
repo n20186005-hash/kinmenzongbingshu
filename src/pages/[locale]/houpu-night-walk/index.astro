@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
+import OnsiteNightTourNotice from '../../../components/OnsiteNightTourNotice.astro';
 import { attraction } from '../../../data/site';
 import { localizedPath, type Locale } from '../../../i18n/config';
 import { type TranslatedLocale } from '../../../i18n/content';
@@ -17,29 +18,35 @@ const href = (path: string) => localizedPath(locale as Locale, path);
 
 const copy = en ? {
   title: 'How to join the Houpu night tour',
-  description: 'Complete guide to the free 19:30 Houpu night tour from Kinmen Military Headquarters: on-site registration, route stops, evening schedule, practical advice and FAQs.',
+  description: 'Free Houpu night tour with an original photo of the 19:30–22:00 on-site notice, visitor service centre registration, headquarters courtyard meeting point, all 13 official walking stops and travel tips.',
   eyebrow: 'Evening in Jincheng', crumb: 'Houpu night tour',
-  intro: 'Register on site for the free guided walk that leaves from Kinmen Military Headquarters at 19:30 and finishes on Mofan Street. Use this page to plan the complete evening.',
-  facts: [['Meeting time', 'Arrive by 19:20'], ['Registration', 'On site'], ['Cost', 'Free'], ['Finish', 'Mofan Street']],
+  intro: 'The free guided Houpu night walk starts at 19:30 from the Qing-era Military Headquarters courtyard. See the photographed on-site registration notice, the official walking route and a practical evening plan.',
+  facts: [['Tour window', '19:30–22:00'], ['Registration', 'Visitor service centre'], ['Meet', 'Headquarters courtyard'], ['Cost', 'Free']],
   registerEyebrow: 'Before departure', registerTitle: 'On-site registration in four steps',
   registerSteps: [
     ['Arrive early', 'Return to the headquarters around 19:20 so there is time to locate the registration point.'],
-    ['Find the registration point', 'Ask the on-site staff where that evening’s Houpu tour is registering.'],
+    ['Register at the visitor service centre', 'The photographed notice directs visitors to the service centre inside the headquarters for registration.'],
     ['Confirm current arrangements', 'Check that the walk is operating, where the group meets and whether weather or an event has changed the route.'],
-    ['Stay with the group', 'Be ready at the meeting point before the scheduled 19:30 departure.'],
+    ['Meet in the headquarters courtyard', 'Be at the headquarters courtyard for the 19:30 departure and follow the guide.'],
   ],
   check: 'Check again on the day',
   checkText: 'The tour is an on-site activity. Time, route and operation may change because of weather, festivals or temporary arrangements. The latest official and on-site notice takes priority.',
   routeEyebrow: 'Walking route', routeTitle: 'From the headquarters to Mofan Street',
   routeIntro: 'The route links official history, education, family life, religion and modern streetscape in central Houpu. Individual stops may be adjusted on the day.',
   stops: [
-    ['Kinmen Military Headquarters', 'Departure point · begin with the Qing military and administrative centre.'],
-    ['Wujiang Academy', 'Learn how academies and Zhu Xi traditions shaped local education.'],
-    ['Ancestral halls', 'See how lineage spaces preserve family history and community memory.'],
-    ['Old-town temples', 'Understand the relationship between belief, neighbourhood life and local governance.'],
-    ['Western-style houses', 'Notice how overseas migration introduced new façades and building forms.'],
-    ['Qiu Liang-gong Memorial Arch', 'Read the carved stone monument within the everyday street.'],
-    ['Mofan Street', 'Finish among the red-brick arcades of Houpu’s best-known historic street.'],
+    ['Kinmen Military Headquarters', 'The starting point: discover the design of the Qing military administration compound.'],
+    ['Beizhen Temple', 'Find the old-town temple beside the historic lanes.'],
+    ['General’s Residence', 'A military household gives another perspective on late-Qing Kinmen.'],
+    ['Chen Ancestral Hall', 'See how clan spaces record local community histories.'],
+    ['Inner Martial Temple', 'One of the religious stops along the official walk.'],
+    ['Wujiang Academy (Zhu Xi Shrine)', 'Explore the education and Confucian traditions of Jincheng.'],
+    ['Outer Martial Temple', 'Another stop connecting belief and neighbourhood life.'],
+    ['Wudao City God Temple', 'Learn about local worship and historic festivals.'],
+    ['Chen Shiyin Western-style House', 'Notice influences from the overseas Kinmen diaspora.'],
+    ['Kuige Pavilion', 'Traditional local architecture and scholarly culture.'],
+    ['Qiu Liang-gong Memorial Arch', 'Look for the elaborate carvings of the historic stone arch.'],
+    ['Lingji Ancient Temple', 'An old religious landmark in central Houpu.'],
+    ['Mofan Street', 'The published final stop, with its distinctive red-brick streetscape.'],
   ],
   official: 'Check the official tour page', map: 'Directions to the meeting point',
   scheduleEyebrow: 'Suggested plan', scheduleTitle: 'A practical way to arrange the evening',
@@ -67,7 +74,7 @@ const copy = en ? {
   faqEyebrow: 'Frequently asked questions', faqTitle: 'Questions about joining the night tour',
   faqs: [
     ['Do I need to book online?', 'The published arrangement is on-site registration. Arrive early and confirm the current procedure with staff.'],
-    ['Where exactly does the tour start?', 'Registration and departure are at the Kinmen Military Headquarters area. Ask staff for that evening’s precise meeting point.'],
+    ['Where exactly does the tour start?', 'Register at the visitor service centre inside Kinmen Military Headquarters, then meet in the headquarters courtyard at 19:30.'],
     ['Is the tour conducted in English?', 'Do not assume English commentary is available. Ask on site about the guide language and any support for international visitors.'],
     ['What happens when it rains?', 'Light rain may not stop a walking tour, but weather can change or cancel the activity. Check again on the day.'],
     ['Can wheelchair users join?', 'Parts of the old town may include kerbs, thresholds or uneven surfaces. Ask staff whether the current route is suitable before registering.'],
@@ -75,29 +82,35 @@ const copy = en ? {
   ],
 } : {
   title: '后浦夜游怎么参加',
-  description: '后浦夜游完整指南：每天 19:30 从清金门镇总兵署出发，介绍现场报名、路线节点、晚间安排、参加提醒与常见问题。',
+  description: '免费夜游后浦美丽小镇：现场实拍告示显示每日19:30–22:00、旅游服务中心报名、总兵署中庭集合。附13站官方路线、夜游亮点与实用提示。',
   eyebrow: '后浦夜游', crumb: '后浦夜游',
-  intro: '夜游通常于 19:30 从清金门镇总兵署出发，免费参加、现场报名，最后抵达模范街。这里把整晚怎么安排一次说明清楚。',
-  facts: [['集合时间', '建议 19:20 前到'], ['报名方式', '现场报名'], ['费用', '免费'], ['终点', '模范街']],
+  intro: '免费夜游后浦美丽小镇从清金门镇总兵署出发，19:30在中庭集合。结合现场实拍告示与金门官方路线，整理报名、沿途13站及晚上如何安排行程。',
+  facts: [['活动时段', '每日 19:30–22:00'], ['报名地点', '旅游服务中心'], ['集合地点', '总兵署中庭'], ['费用', '免费']],
   registerEyebrow: '出发之前', registerTitle: '现场报名四步完成',
   registerSteps: [
     ['提前抵达', '建议 19:20 左右回到总兵署，预留寻找报名处与集合的时间。'],
-    ['找到报名处', '向总兵署现场人员询问当晚“后浦美丽小镇之旅”的报名位置。'],
+    ['到旅游服务中心报名', '现场告示写明报名地点是总兵署内的旅游服务中心。'],
     ['确认当晚安排', '确认活动是否照常、准确集合位置，以及天气或节庆是否改变路线。'],
-    ['准时集合', '在 19:30 预定出发时间前回到集合点，跟随当晚带队人员。'],
+    ['到中庭集合', '19:30在清金门镇总兵署中庭集合，跟随当晚带队解说员。'],
   ],
   check: '当天还要再次确认',
   checkText: '夜游属于现场活动，时间、路线和是否举办可能因天气、节庆或临时安排调整。请以官方最新公告和现场人员说明为准。',
   routeEyebrow: '步行路线', routeTitle: '从总兵署一路走到模范街',
   routeIntro: '路线把后浦的官署、教育、宗族、信仰、侨乡建筑与近代街区串在一起；当晚实际停靠点可能根据现场情况调整。',
   stops: [
-    ['清金门镇总兵署', '出发点 · 从清代海防军政中心认识后浦。'],
-    ['浯江书院', '了解书院、朱子信仰与地方崇文传统。'],
-    ['宗祠', '从家族空间理解宗族历史和社区记忆。'],
-    ['老城庙宇', '认识地方信仰、街区生活与行政发展的关系。'],
-    ['洋楼', '观察侨汇与海外经验带来的立面和建筑变化。'],
-    ['邱良功母节孝坊', '在日常街道中近看 1812 年石牌坊与雕刻。'],
-    ['模范街', '在后浦代表性的红砖拱廊老街结束行程。'],
+    ['清金门镇总兵署', '出发点：从清代武衙门格局认识金门军政历史。'],
+    ['北镇庙', '走进后浦街巷，认识地方庙宇空间。'],
+    ['将军第', '从清代武将宅第理解旧城人物故事。'],
+    ['陈氏宗祠', '观察宗族建筑与社区历史。'],
+    ['内武庙', '官方夜游路线上的地方信仰站点。'],
+    ['浯江书院（朱子祠）', '理解书院与朱子信仰在金门的文化意义。'],
+    ['外武庙', '从庙宇空间观察后浦街区信仰。'],
+    ['浯岛城隍庙', '后浦重要的城隍信仰和民俗文化。'],
+    ['陈诗吟洋楼', '观察金门侨乡文化中的洋楼建筑特色。'],
+    ['奎阁', '了解地方文教传统与特色建筑。'],
+    ['邱良功母节孝坊', '细看具有历史意义的石牌坊与雕刻。'],
+    ['灵济古寺', '走过后浦历史悠久的宗教地标。'],
+    ['模范街', '官方路线终点，沿着红砖街廓欣赏旧城夜景。'],
   ],
   official: '查看官方活动页面', map: '导航到集合地点',
   scheduleEyebrow: '推荐安排', scheduleTitle: '这样安排一个晚上最顺',
@@ -125,7 +138,7 @@ const copy = en ? {
   faqEyebrow: '游客常见问题', faqTitle: '参加夜游前最常问的事',
   faqs: [
     ['需要提前在网上预约吗？', '目前公开方式为现场报名。建议提前抵达，并向现场人员确认当天流程。'],
-    ['具体从哪里出发？', '报名与出发地点位于清金门镇总兵署区域，抵达后请询问当晚准确集合位置。'],
+    ['具体从哪里出发？', '先在清金门镇总兵署内的旅游服务中心报名，再到总兵署中庭于19:30集合。'],
     ['有英文解说吗？', '不要默认每天提供英文解说；请现场确认当晚使用语言及是否有外语协助。'],
     ['下雨还会举办吗？', '小雨不一定停办，但天气可能导致路线调整或取消，请当天再次确认。'],
     ['轮椅可以参加吗？', '老城区部分路段可能有路缘、门槛或不平整地面，请在报名之前确认当晚路线是否合适。'],
@@ -145,11 +158,11 @@ const faqLd = {
 const seo = en
   ? {
       title: 'Houpu Night Tour: Free 19:30 Guided Walk',
-      description: 'Join the free Houpu night tour that leaves from Kinmen Military Headquarters (Troops Headquarters) at 19:30. On-site registration, walking route, evening schedule and visitor FAQs.',
+      description: 'Free 19:30–22:00 Houpu night tour: original on-site photo, registration at the visitor service centre, meeting in the headquarters courtyard and 13 official walking stops.',
     }
   : {
       title: '后浦夜游怎么参加｜19:30 免费现场报名',
-      description: '后浦夜游：每天 19:30 在清金门镇总兵署集合、现场报名、免费解说，从总兵署走到模范街。含集合位置、电话、路线、参加提醒与常见问题。',
+      description: '免费后浦夜游现场告示：每日19:30–22:00，旅游服务中心报名、总兵署中庭集合。附13站官方路线、实拍照片、交通及参加提醒。',
     };
 ---
 <Layout title={seo.title} description={seo.description} active="/houpu-night-walk/" pageType="Article" structuredData={faqLd}>
@@ -165,6 +178,8 @@ const seo = en
             ))}
           </div>
         </section>
+
+        <OnsiteNightTourNotice locale={locale} />
 
         <section class="rounded-2xl border border-[var(--color-slate-line)] bg-white p-5 shadow-[var(--shadow-card)]">
           <p class="text-sm leading-7 text-[var(--color-wood-soft)]">
