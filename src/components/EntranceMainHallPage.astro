@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import { attraction } from '../data/site';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const lp = (path: string) => localizedPath(locale, path);
+const content = {
+  'zh-Hant-TW': {
+    eyebrow: '現場實拍 · 入口與大堂',
+    crumb: '入口與大堂實拍導覽',
+    title: '從金門總兵署大門走到大堂：看懂匾額、配置圖與重修石碑',
+    metaTitle: '金門總兵署入口與大堂實拍｜平面配置圖、重修石碑、參觀動線',
+    metaDescription: '用5張清金門鎮總兵署現場照片，看懂金門鎮總兵署頭門匾額、入口介紹牌、彩色平面配置圖、大堂與重修紀念石碑。附實用步行路線及展區位置。',
+    intro: '踏進紅色頭門，視線沿著石板中軸一直走向大堂。這一批入口、配置圖、石碑與庭院實拍照片，剛好能把清代官署的空間順序和今天的參觀方式串成一條線。',
+    stats: [['09:00–22:00','現場公告開放時間'],['免費','景點參觀'],['5 張','入口與大堂實拍'],['浯江街 53 號','金城後浦位置']],
+    jump: '快速找到想看的內容',
+    jumps: [['頭門與匾額','gate'],['入口歷史介紹','intro-board'],['現場平面配置圖','floor-plan'],['中軸大堂','main-hall'],['重修石碑','restoration'],['建議走法','walking-route']],
+    storyEyebrow: '從入口開始', storyTitle: '站在頭門前，先看見官署的中軸',
+    story: ['紅色木構頭門、雕飾門扇與深綠底金字匾額，是總兵署最醒目的第一印象。門洞正好框住前庭與大堂：不必先研究古建築術語，沿著這條直線就能看出官署的禮制與辦公秩序。', '走進門內，先別急著往前。回頭看看門框的雕刻與兩側裝飾，再把目光移向庭院盡頭的「大堂」匾額；一前一後的視角，是理解總兵署最簡單的方式。'],
+    gateCaption: '實拍頭門：金字「金門鎮總兵署」匾額、紅色雕花門扇，以及門內一眼可見的大堂。',
+    boardEyebrow: '入口史料', boardTitle: '入口介紹牌：從叢青軒到金門軍政中心',
+    boardText: ['入口的中英對照介紹牌，先帶出這座建築的起點：明代文人許獬曾在此設書齋「叢青軒」；清康熙二十一年（1682），總兵陳龍將官署遷建後浦，讓這裡成為金門軍政與海防的重要據點。', '此後建築歷經不同機關使用與修繕。把歷史牌看完，再走進院落，你會知道眼前的紅瓦、廊道與大堂並非單純的造景，而是延續數百年的官署建築脈絡。'],
+    boardCaption: '頭門旁的中英雙語介紹牌，包含官署創建、清代空間、近代使用與修復沿革。',
+    planEyebrow: '館內導航', planTitle: '這張彩色平面配置圖，最好在進館時先看一眼',
+    planIntro: '現場地圖用顏色區分展區與服務空間，還標出洗手間、木棉古樹及主要房舍。看懂圖例，再進入狹長廊道，就容易知道自己走到哪個區域。',
+    zones: [['紅色','主題展示區：認識不同主題的金門文史展覽'],['黃色','總兵生活體驗區：沿大堂、內署與院落看官署空間'],['藍綠色','金門總兵署歷史展區：沿東側廊房逐段閱讀'],['淡橘色','遊客服務區：入口左側可找到諮詢服務'],['綠色','休憩區：後方樹蔭與周邊空間']],
+    planText: '地圖把正中的大堂、穿堂與內署串成一條軸線；兩側分布東、西廂房與科房。入口附近標有遊客服務區，後方可看到古樹與廁所符號。若想找特定展間，先辨認顏色再看房名，比只記東西方向更實用。',
+    planCaption: '現場「總兵署平面配置圖」實拍：包含展區顏色圖例、遊客服務、木棉古樹、廁所及館方參觀須知。',
+    hallEyebrow: '中軸核心', hallTitle: '走到大堂，才真正讀懂「前衙後宅」',
+    hallText: ['穿過頭門後，沿石板步道向前走，大堂居於中軸盡頭，左右兩側的長廊和房舍呼應著中央空間。從照片可以清楚看到紅色木門、對稱廊柱、紅燈籠，以及堂後高聳的古樹。', '大堂是官署公開處理軍政事務的核心。從這裡往兩側可接展間與科房，往內則是穿堂、內署及生活空間。先看大堂，再讀左右房舍的功能，整個參觀順序會更有層次。'],
+    hallCaption: '大堂實拍：由前庭石板中軸望向「大堂」，兩側廊道掛著紅燈籠，後方可見古樹枝幹。',
+    steleEyebrow: '古蹟保存', steleTitle: '大門口的重修石碑，也是一段總兵署歷史',
+    steleText: ['入口附近的石質重修紀念碑，將總兵署修復與保存的故事留在建築旁。看完大堂，再回望入口，會發現總兵署的歷史不只停留在清朝，也延伸到後來的整修、重新利用與開放展示。', '文化資產紀錄記載，總兵署於1991年公告列為古蹟，1990年代展開整修，並逐步轉型為史料展示空間。把碑刻與館內建築沿革展板一起看，能讀出一座古蹟如何被持續保存與使用。'],
+    steleCaption: '入口附近的重修紀念石碑實拍：保存碑刻原貌，可與館內修繕沿革展板對照閱讀。',
+    walkingEyebrow: '參觀路線', walkingTitle: '第一次進總兵署，照這條線走就很順',
+    walking: [['01','先在頭門前停一下','看門額、紅色木門和大堂中軸，拍一張從入口看向庭院的照片。'],['02','找到入口介紹牌','從許獬「叢青軒」和1682年的官署改建開始，了解這個地方的來歷。'],['03','看彩色平面圖','記下西側遊客服務區、中央總兵生活體驗區、東側歷史展區和後方廁所位置。'],['04','沿石板中軸走向大堂','在大堂前回頭看門口，對照兩側廊道與中央空間的對稱關係。'],['05','再走兩側展間及後院','依興趣參觀科房、歷史展區與古樹，最後到入口石碑補上古蹟保存的故事。']],
+    etiquetteTitle: '幾個現場實用提醒', etiquette: ['入口圖示標示每日 09:00–22:00 開放。', '館內禁止吸菸、飲食、奔跑喧嘩與攜帶寵物入內，並請勿觸摸展品。', '石板地面、門檻與廊道轉折處，親子及長輩同行請放慢腳步。'],
+    relatedTitle: '繼續探索總兵署', related: [['清代建築模型與沿革','/history/building-evolution/','用館內歷史模型看清初、清末空間變化'],['完整室內地圖','/map/','找大堂、東西科房、穿堂與後院'],['逐間認識館內空間','/inside/','一路從頭門走向內署'],['免費後浦夜間導覽','/houpu-night-walk/','將總兵署與金城老街串成一晚']],
+    mapLabel: '導航到總兵署', historyLabel: '查看總兵署完整歷史', photoLabel: '點開觀看現場照片',
+  },
+  'zh-Hans': {
+    eyebrow: '现场实拍 · 入口与大堂',crumb:'入口与大堂实拍导览',
+    title:'从金门总兵署大门走到大堂：看懂匾额、配置图与重修石碑',
+    metaTitle:'金门总兵署入口与大堂实拍｜平面配置图、重修石碑、参观路线',
+    metaDescription:'用5张清金门镇总兵署现场照片，看懂金门镇总兵署头门匾额、入口介绍牌、彩色平面配置图、大堂与重修纪念石碑。附实用步行路线及展区位置。',
+    intro:'穿过红色头门，视线沿着石板中轴直达大堂。这批入口、配置图、石碑与庭院实拍照片，正好把清代官署的空间顺序和今天的参观方式串在一起。',
+    stats:[['09:00–22:00','现场公告开放时间'],['免费','景点参观'],['5张','入口与大堂实拍'],['浯江街53号','金城后浦位置']],
+    jump:'快速找到想看的内容',jumps:[['头门与匾额','gate'],['入口历史介绍','intro-board'],['现场平面配置图','floor-plan'],['中轴大堂','main-hall'],['重修石碑','restoration'],['推荐走法','walking-route']],
+    storyEyebrow:'从入口开始',storyTitle:'站在头门前，先看看官署的中轴',
+    story:['红色木构头门、雕饰门扇与深绿底金字匾额，是总兵署最醒目的第一印象。门洞正好框住前庭与大堂：不必先研究古建筑术语，沿着这条直线就能看出官署的礼制与办公秩序。','进入门内，先别急着往前走。回头看看门框的雕刻与两侧装饰，再将目光移向庭院尽头的“大堂”匾额；一前一后的视角，是理解总兵署最简单的方法。'],
+    gateCaption:'实拍头门：金字“金门镇总兵署”匾额、红色雕花门扇，以及从门内望见的大堂。',
+    boardEyebrow:'入口史料',boardTitle:'入口介绍牌：从丛青轩到金门军政中心',
+    boardText:['入口的中英对照介绍牌，讲述这座建筑的起点：明代文人许獬曾在此设书斋“丛青轩”；清康熙二十一年（1682），总兵陈龙将官署迁建后浦，使这里成为金门军政与海防的重要据点。','此后建筑经历不同机构使用与修缮。看完历史牌再走进院落，你会明白眼前的红瓦、廊道与大堂并不只是风景，而是延续数百年的官署建筑脉络。'],
+    boardCaption:'头门旁的中英双语介绍牌，包含官署创建、清代格局、近代使用与修复沿革。',
+    planEyebrow:'馆内导航',planTitle:'进馆时，先看懂这张彩色平面配置图',
+    planIntro:'现场地图用不同颜色区分展区与服务空间，还标出洗手间、木棉古树及主要房舍。看懂图例，再进入两侧廊道，就容易知道自己走到了哪个区域。',
+    zones:[['红色','主题展示区：认识不同主题的金门文史展览'],['黄色','总兵生活体验区：沿大堂、内署与院落看官署空间'],['蓝绿色','金门总兵署历史展区：沿东侧廊房逐段了解'],['淡橘色','游客服务区：入口左侧可找到咨询服务'],['绿色','休憩区：后方树荫与周边空间']],
+    planText:'地图将正中的大堂、穿堂与内署串成一条轴线；两侧分布东西厢房与科房。入口附近标有游客服务区，后方可看到古树与厕所标志。想找特定展室，可以先认颜色，再看房名，比只记东西方向更实用。',
+    planCaption:'现场“总兵署平面配置图”实拍：包含展区色彩图例、游客服务、木棉古树、厕所及参观须知。',
+    hallEyebrow:'中轴核心',hallTitle:'走到大堂，才能真正读懂“前衙后宅”',
+    hallText:['穿过头门后，沿着石板步道往前走，大堂位于中轴尽头，左右两侧的长廊与房舍呼应中央空间。从照片能清楚看到红色木门、对称廊柱、红灯笼，以及堂后高高的古树。','大堂是官署公开处理军政事务的核心。从这里向两侧可进入展室与科房，向内则通往穿堂、内署及生活空间。先看大堂，再理解左右房舍的功能，参观顺序会更有层次。'],
+    hallCaption:'大堂实拍：由前庭石板中轴望向“大堂”，两侧廊道挂着红灯笼，后方可见古树。',
+    steleEyebrow:'古迹保存',steleTitle:'大门口的重修石碑，也值得停下来看',
+    steleText:['入口附近的石质重修纪念碑，把总兵署修复与保存的故事留在建筑旁。看完大堂，再回望入口，会发现总兵署的历史不只停留在清朝，也延续到后来持续修缮、使用和开放展示的过程。','文化遗产记录显示，总兵署于1991年公告列为古迹，1990年代展开整修，并逐渐成为历史资料展示空间。将碑刻与馆内建筑沿革展板一起看，更能理解一座古迹如何持续保存。'],
+    steleCaption:'入口附近重修纪念石碑的现场照片，适合结合馆内修缮沿革展板阅读。',
+    walkingEyebrow:'参观路线',walkingTitle:'第一次进总兵署，照这条路线走就很顺',
+    walking:[['01','先在头门前停一下','看门额、红色木门和大堂中轴，拍一张从入口望向庭院的照片。'],['02','找到入口介绍牌','从许獬“丛青轩”和1682年的官署改建开始，了解这处建筑的来历。'],['03','看彩色平面图','记下西侧游客服务区、中央总兵生活体验区、东侧历史展区和后方厕所位置。'],['04','沿石板中轴走向大堂','在大堂前回头看门口，对照两侧廊道与中央空间的对称关系。'],['05','再走两侧展室及后院','按兴趣参观科房、历史展区与古树，最后在入口石碑补上古迹保存的故事。']],
+    etiquetteTitle:'几个现场实用提醒',etiquette:['入口图示标明每日09:00–22:00开放。','馆内禁止吸烟、饮食、奔跑喧哗及携带宠物入内，请勿触摸展品。','石板地面、门槛与廊道转角处，亲子和长辈同行注意脚下。'],
+    relatedTitle:'继续探索总兵署',related:[['清代建筑模型与沿革','/history/building-evolution/','用馆内历史模型比较清初与清末空间'],['完整室内地图','/map/','找大堂、东西科房、穿堂与后院'],['逐间认识馆内空间','/inside/','从头门一路走向内署'],['免费后浦夜间导览','/houpu-night-walk/','把总兵署与金城老街串成一晚']],
+    mapLabel:'导航到总兵署',historyLabel:'查看总兵署完整历史',photoLabel:'打开现场照片',
+  },
+  en: {
+    eyebrow:'Original site photography · Entrance & main hall',crumb:'Entrance and main hall',
+    title:'From the Main Gate to the Great Hall: A Photographic Walk Through Kinmen Headquarters',
+    metaTitle:'Kinmen Headquarters Entrance & Main Hall | Photos, Floor Plan and Restoration Stone',
+    metaDescription:'Explore five original on-site photos of Kinmen Military Headquarters: the carved entrance gate, bilingual history panel, colour-coded visitor floor plan, central main hall and restoration inscription.',
+    intro:'Pass through the red wooden gate and the stone-paved central axis leads straight to the Great Hall. These five photographs connect the compound’s architectural order with a practical walking route for today’s visitors.',
+    stats:[['09:00–22:00','Hours shown on the site map'],['Free','Admission'],['5 photos','Gate, plan and main hall'],['No. 53 Wujiang St.','Central Jincheng']],
+    jump:'Jump to a highlight',jumps:[['Gate and name board','gate'],['History sign','intro-board'],['Visitor floor plan','floor-plan'],['Great Hall','main-hall'],['Restoration inscription','restoration'],['Suggested route','walking-route']],
+    storyEyebrow:'Start at the entrance',storyTitle:'The gate frames the entire central axis',
+    story:['The red timber gate, carved panels and gold lettering on a dark green name board create a memorable first impression. Look through the opening: the courtyard and Great Hall appear on the same line, revealing how a traditional government compound was organised.','Before walking farther, notice the decoration around the doorway and then look toward the Great Hall sign at the far end of the courtyard. These two viewpoints explain the layout more clearly than a diagram alone.'],
+    gateCaption:'Original photograph of the Main Gate: the gold-lettered Kinmen Military Headquarters sign, carved red doors and a direct view of the Great Hall.',
+    boardEyebrow:'History at the entrance',boardTitle:'The introductory panel: from Congqing Xuan to a military headquarters',
+    boardText:['The bilingual panel explains the site’s origins. Ming scholar Xu Xie maintained a study here called Congqing Xuan. In 1682, during the Kangxi reign, commander Chen Long established his headquarters at Houpu, making this an important centre for Kinmen’s military administration and coastal defence.','The complex later served successive institutions and underwent renovations. Read this panel before entering the courtyard: the roofs, corridors and Great Hall become part of a centuries-long architectural story rather than isolated photo stops.'],
+    boardCaption:'Bilingual entrance interpretation panel describing the headquarters’ establishment, official use, later administrations and restoration.',
+    planEyebrow:'Finding your way',planTitle:'Use the colour-coded floor plan before entering the galleries',
+    planIntro:'The on-site plan separates the exhibition and service areas by colour. It also identifies the toilets, old kapok tree, principal halls and side rooms, helping visitors find their bearings in the long courtyard compound.',
+    zones:[['Red','Themed exhibition areas for Kinmen’s cultural and historical displays'],['Yellow','Commander’s daily-life experience area around the halls and inner offices'],['Blue-green','Headquarters history exhibition rooms along the east side'],['Peach','Visitor service and information area near the entrance'],['Green','Rest area around the rear garden and tree']],
+    planText:'At the centre, the Main Hall, connecting passage and inner office form an axis. Offices and side chambers line both sides. The visitor service area is near the entrance; the old tree and restroom symbol appear farther back. Start with the colours, then look for the room names. It is a simple way to follow your preferred route.',
+    planCaption:'Original photograph of the on-site visitor floor plan, with the exhibition legend, visitor information area, old kapok tree, toilets and house rules.',
+    hallEyebrow:'The ceremonial centre',hallTitle:'The Great Hall makes the front-office, rear-residence plan clear',
+    hallText:['Follow the stone path from the Main Gate to the building at the end of the axis. The photograph shows the dark red doors, symmetrical side corridors, hanging red lanterns and a tall historic tree rising behind the hall.','The Great Hall was central to official military and administrative business. Side rooms housed staff and exhibits; passageways farther inside led toward the inner offices and living quarters. Read the hall first, then the surrounding rooms, to understand the compound as a connected whole.'],
+    hallCaption:'A view of the Great Hall from the central courtyard, with its stone axis, symmetrical red-lantern corridors and the tree behind.',
+    steleEyebrow:'Conserving the monument',steleTitle:'The stone inscription at the entrance tells another chapter',
+    steleText:['The stone restoration inscription near the entrance records the work of conserving the headquarters. After viewing the Great Hall, return to this area and think of the compound not only as a Qing-era site but also as a place used and repaired by later generations.','National heritage records note the monument’s listing in 1991, later restoration and its transformation into a historical exhibition site. The inscription pairs well with the museum’s architectural history panels, which explain how the buildings changed over time.'],
+    steleCaption:'Original photograph of the restoration inscription near the entrance; compare it with the architectural history displays inside.',
+    walkingEyebrow:'A practical route',walkingTitle:'An easy first-visit route from gate to courtyard',
+    walking:[['01','Look up at the Main Gate','Notice the carved red doors, inscription and direct line toward the Great Hall.'],['02','Read the history sign','Begin with Xu Xie’s Congqing Xuan and the establishment of the headquarters in 1682.'],['03','Check the visitor plan','Locate the information area, yellow experience zone, east-side history displays and toilets.'],['04','Follow the central stone path','Pause in front of the Great Hall and compare the symmetry of the courtyard and flanking corridors.'],['05','Explore the side rooms and rear courtyard','Choose your exhibition stops, find the old tree and return to the restoration stone near the entrance.']],
+    etiquetteTitle:'Useful notes from the visitor signs',etiquette:['The photographed notice lists daily hours of 09:00–22:00.','Smoking, food and drinks, shouting and running, pets and touching exhibits are prohibited in the visitor area.','Take care on stone paving, across thresholds and at corridor corners, particularly with children or older visitors.'],
+    relatedTitle:'Keep exploring the headquarters',related:[['Qing architectural models','/history/building-evolution/','Compare early and late Qing reconstructions'],['Indoor map','/map/','Locate the hall, side offices and inner quarters'],['Room-by-room visitor guide','/inside/','Follow the route from the gate to the rear courtyard'],['Free Houpu night walking tour','/houpu-night-walk/','Combine the headquarters with historic Jincheng after dark']],
+    mapLabel:'Directions to the entrance',historyLabel:'Read the full history',photoLabel:'Open on-site photo',
+  },
+} as const;
+
+const t = content[locale];
+const photoPath = '/photos/';
+---
+<Layout title={t.metaTitle} description={t.metaDescription} active="/inside/" pageType="Article">
+  <PageHeader eyebrow={t.eyebrow} crumb={t.crumb} title={t.title} intro={t.intro}>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={attraction.googleMapsUrl} target="_blank" rel="noopener">{t.mapLabel} ↗</a>
+      <a class="btn btn-secondary" href={lp('/history/')}>{t.historyLabel} →</a>
+    </div>
+  </PageHeader>
+
+  <div class="container-page py-12">
+    <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Visit essentials">
+      {t.stats.map(([value,description]) => <div class="card px-5 py-4"><div class="font-serif text-xl font-bold text-[var(--color-ink)]">{value}</div><p class="mt-1 text-sm leading-6 text-[var(--color-wood-soft)]">{description}</p></div>)}
+    </section>
+
+    <nav class="mt-10 rounded-2xl border border-[var(--color-slate-line)] bg-white p-5" aria-label="Page sections">
+      <h2 class="font-serif text-lg font-bold text-[var(--color-ink)]">{t.jump}</h2>
+      <div class="mt-4 flex flex-wrap gap-2">{t.jumps.map(([name,id]) => <a href={`#${id}`} class="rounded-full border border-[var(--color-slate-line)] px-4 py-2 text-sm text-[var(--color-wood-soft)] hover:border-[var(--color-brick)] hover:text-[var(--color-brick)]">{name}</a>)}</div>
+    </nav>
+
+    <section id="gate" class="mt-16 grid scroll-mt-24 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+      <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+        <a href={`${photoPath}onsite-main-gate.webp`} target="_blank" rel="noopener" aria-label={t.photoLabel}><img src={`${photoPath}onsite-main-gate.webp`} width="440" height="783" alt={t.gateCaption} loading="lazy" decoding="async" class="mx-auto max-h-[680px] w-full object-contain bg-[var(--color-paper-deep)]" /></a>
+        <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{t.gateCaption}</figcaption>
+      </figure>
+      <div><p class="eyebrow">{t.storyEyebrow}</p><h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{t.storyTitle}</h2>{t.story.map(p=><p class="mt-5 leading-8 text-[var(--color-wood-soft)]">{p}</p>)}</div>
+    </section>
+
+    <section id="intro-board" class="mt-20 grid scroll-mt-24 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+      <div class="lg:pt-8"><p class="eyebrow">{t.boardEyebrow}</p><h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{t.boardTitle}</h2>{t.boardText.map(p=><p class="mt-5 leading-8 text-[var(--color-wood-soft)]">{p}</p>)}<a href={lp('/history/building-evolution/')} class="btn btn-secondary mt-6">{t.related[0][0]} →</a></div>
+      <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+        <a href={`${photoPath}onsite-entrance-history-sign.webp`} target="_blank" rel="noopener" aria-label={t.photoLabel}><img src={`${photoPath}onsite-entrance-history-sign.webp`} width="440" height="783" alt={t.boardCaption} loading="lazy" decoding="async" class="mx-auto max-h-[660px] w-full object-contain bg-[var(--color-paper-deep)]" /></a>
+        <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{t.boardCaption}</figcaption>
+      </figure>
+    </section>
+
+    <section id="floor-plan" class="mt-20 scroll-mt-24 rounded-3xl bg-[var(--color-paper-deep)] p-6 sm:p-8">
+      <p class="eyebrow">{t.planEyebrow}</p><h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{t.planTitle}</h2><p class="mt-4 max-w-4xl leading-8 text-[var(--color-wood-soft)]">{t.planIntro}</p>
+      <div class="mt-8 grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+        <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <a href={`${photoPath}onsite-entrance-layout.webp`} target="_blank" rel="noopener" aria-label={t.photoLabel}><img src={`${photoPath}onsite-entrance-layout.webp`} width="440" height="783" alt={t.planCaption} loading="lazy" decoding="async" class="mx-auto w-full object-contain" /></a>
+          <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{t.planCaption}</figcaption>
+        </figure>
+        <div class="space-y-4"><p class="leading-8 text-[var(--color-wood-soft)]">{t.planText}</p><div class="grid gap-3 sm:grid-cols-2">{t.zones.map(([name,detail],i) => <div class="rounded-xl bg-white p-4 shadow-[var(--shadow-card)]"><span class:list={['mb-2 inline-flex rounded-full px-3 py-1 text-xs font-semibold',i===0?'bg-red-100 text-red-800':i===1?'bg-amber-100 text-amber-900':i===2?'bg-cyan-100 text-cyan-800':i===3?'bg-orange-100 text-orange-900':'bg-green-100 text-green-800']}>{name}</span><p class="text-sm leading-7 text-[var(--color-wood-soft)]">{detail}</p></div>)}</div><a href={lp('/map/')} class="btn btn-primary inline-flex">{t.related[1][0]} →</a></div>
+      </div>
+    </section>
+
+    <section id="main-hall" class="mt-20 scroll-mt-24">
+      <p class="eyebrow">{t.hallEyebrow}</p><h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{t.hallTitle}</h2>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2"><div>{t.hallText.map(p=><p class="mb-5 leading-8 text-[var(--color-wood-soft)]">{p}</p>)}</div><figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]"><a href={`${photoPath}onsite-main-hall.webp`} target="_blank" rel="noopener" aria-label={t.photoLabel}><img src={`${photoPath}onsite-main-hall.webp`} width="680" height="382" alt={t.hallCaption} loading="lazy" decoding="async" class="w-full object-contain bg-[var(--color-paper-deep)]" /></a><figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{t.hallCaption}</figcaption></figure></div>
+    </section>
+
+    <section id="restoration" class="mt-20 grid scroll-mt-24 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]"><a href={`${photoPath}onsite-restoration-stele.webp`} target="_blank" rel="noopener" aria-label={t.photoLabel}><img src={`${photoPath}onsite-restoration-stele.webp`} width="560" height="315" alt={t.steleCaption} loading="lazy" decoding="async" class="w-full object-contain bg-[var(--color-paper-deep)]" /></a><figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{t.steleCaption}</figcaption></figure>
+      <div><p class="eyebrow">{t.steleEyebrow}</p><h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{t.steleTitle}</h2>{t.steleText.map(p=><p class="mt-5 leading-8 text-[var(--color-wood-soft)]">{p}</p>)}</div>
+    </section>
+
+    <section id="walking-route" class="mt-20 scroll-mt-24">
+      <p class="eyebrow">{t.walkingEyebrow}</p><h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{t.walkingTitle}</h2>
+      <ol class="mt-7 grid gap-4 md:grid-cols-2">{t.walking.map(([number,title,detail]) => <li class="card flex gap-4"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-full step-num text-sm font-bold">{number}</span><div><h3 class="font-serif text-lg font-bold text-[var(--color-ink)]">{title}</h3><p class="mt-2 text-sm leading-7 text-[var(--color-wood-soft)]">{detail}</p></div></li>)}</ol>
+      <div class="mt-8 rounded-2xl bg-[var(--color-paper-deep)] p-6"><h3 class="font-serif text-xl font-bold text-[var(--color-ink)]">{t.etiquetteTitle}</h3><ul class="mt-4 space-y-2">{t.etiquette.map(s=><li class="flex gap-3 text-sm leading-7 text-[var(--color-wood-soft)]"><span class="text-[var(--color-brick)]">•</span><span>{s}</span></li>)}</ul></div>
+    </section>
+
+    <section class="mt-20"><h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{t.relatedTitle}</h2><div class="mt-6 grid gap-4 md:grid-cols-2">{t.related.map(([title,path,detail]) => <a href={lp(path)} class="card group"><h3 class="font-serif text-xl font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brick)]">{title} →</h3><p class="mt-2 text-sm leading-7 text-[var(--color-wood-soft)]">{detail}</p></a>)}</div></section>
+  </div>
+</Layout>
