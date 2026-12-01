@@ -37,6 +37,7 @@ export const translatedPaths = [
   '/map/',
   '/highlights/',
   '/history/',
+  '/history/building-evolution/',
   '/inside/',
   '/houpu-night-walk/',
   '/nearby/',
