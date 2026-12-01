@@ -40,6 +40,7 @@ export const translatedPaths = [
   '/history/building-evolution/',
   '/inside/',
   '/inside/entrance-main-hall/',
+  '/inside/dungeon/',
   '/houpu-night-walk/',
   '/nearby/',
   '/nearby/memorial-arch/',

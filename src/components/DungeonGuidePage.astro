@@ -1,0 +1,308 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import { attraction } from '../data/site';
+import { localizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const lp = (path: string) => localizedPath(locale, path);
+
+const translations = {
+  'zh-Hant-TW': {
+    eyebrow: '館內實拍 · 地牢與刑獄文化',
+    crumb: '地牢實拍導覽',
+    title: '清金門鎮總兵署地牢：木柵牢房、刑獄展示與地下空間',
+    description: '清金門鎮總兵署地牢實拍指南：從大堂理解清代官署審判，再看地下展示區的木柵牢房、人物情境、壁面神獸圖案與展示道具。附參觀順序與照片。',
+    intro: '從氣派的大堂走向地下展示空間，總兵署的另一面也展現在眼前。木製牢柵、人物情境和壁面圖像，把清代官署的刑獄制度化成可以近距離閱讀的歷史場景。',
+    facts: [['位置','大堂周邊的地下展示區'],['看點','木柵牢房與人物情境'],['圖像','壁面神獸彩繪與展示道具'],['照片','2 張現場實拍']],
+    note: '先看大堂的官署審判情境，再走進地牢展區，兩段展示放在一起更能理解清代軍政官署的運作。',
+    snapshot: '現場實拍 · 牢房木柵',
+    cellTitle: '木柵欄後的人物情境：地牢最有記憶點的畫面',
+    cellBody: [
+      '照片左側是一整排深色木柵欄，欄杆後有人物模型的手臂與衣袖；右側則是較開闊的通道、白色柱體與通往另一層的階梯。燈光比院落昏暗，讓地牢展示呈現和大堂截然不同的空間氣氛。',
+      '木柵與人物模型是理解地牢展示的核心線索：它把「關押」這個抽象概念，放進能夠看見尺度、通道與界線的實際空間。走到這裡，可以特別留意柵欄密度、囚室和通道之間的關係，以及人在地下空間裡的視線。',
+    ],
+    cellCaption: '地牢現場實拍：左側木柵欄與人物情境模型，右側可見通道、立柱和階梯。',
+    detailsTitle: '這張照片可以看見的四個細節',
+    details: [
+      ['木製柵欄','深色直立欄杆連成牢房界線，與上方寬敞廳堂形成鮮明對比。'],
+      ['人物情境','柵欄後方的模型幫助旅客理解展覽呈現的關押場景。'],
+      ['地下通道','柱體、地面和轉折空間帶出地牢與一般官署房間不同的尺度。'],
+      ['樓梯與出口','依現場標示進出；地下空間有轉折，參觀時留意腳步與同行者。'],
+    ],
+    artEyebrow: '實拍展牆 · 圖像與器物',
+    artTitle: '地牢展牆的神獸圖案，讓刑獄題材更有層次',
+    artBody: [
+      '另一張照片以壁面的大型神獸圖案為主角。圖案具有角、長鬃、捲曲尾部和火焰般的線條，下方則陳列木製展示台與幾件道具。粗獷的牆面質感和鮮明的圖像筆觸，和前一張木柵牢房照片形成對照。',
+      '這些圖像與器物適合放在「刑獄文化如何被展示」的脈絡中閱讀：一邊是具體的牢房場景，一邊是符號、藝術與展覽陳設。閱讀展板時，可將圖像所表達的象徵意義和展出器物的實際用途分開理解。',
+    ],
+    artCaption: '館內實拍：地牢展示牆面的神獸彩繪、木製展示台與情境道具。',
+    storyEyebrow: '歷史脈絡',
+    storyTitle: '地牢與大堂，原來是一套相連的官署故事',
+    storyBody: [
+      '清金門鎮總兵署是清代金門重要的軍政官署。大堂用場景重現官員處理公務、審判的情境；地下地牢則以牢房、人物模型及刑罰相關展示，讓旅客接著認識清代官署的司法與軍紀面向。',
+      '文化部國家文化資產資料記載，總兵署的展示動線以東側歷史介紹、中央生活與審判情境，以及西側水師與文物展區串聯。地牢展示屬於中央情境展示的一部分，因此它不是一個孤立的恐怖題材，而是理解官署職能的延伸。',
+      '讀這段歷史時，值得把展覽重現和年代明確的建築史料區分：木柵、人物及展示道具呈現的是館內的歷史情境；大堂與官署格局則可搭配建築沿革專題一起理解。',
+    ],
+    routeEyebrow: '建議參觀順序',
+    routeTitle: '從頭門、大堂到地牢，這樣走最順',
+    route: [
+      ['頭門與前庭','先觀察入口匾額與前庭中軸，找到大堂所在位置。'],
+      ['大堂審判情境','留意堂內的官案與人物陳設，認識總兵處理軍政事務的空間。'],
+      ['地下地牢展示','依館內標示前往，先看木柵牢房與人物模型，再看牆面的神獸圖案及展示道具。'],
+      ['回到兩側展區','繼續看東、西室的刑律介紹與清代官署主題，再銜接其他展間。'],
+    ],
+    tipsTitle: '走進地下展區前的小提醒',
+    tips: ['地下樓梯與轉角需要留意腳步，穿好走的鞋更舒適。', '地牢的情境展示包含幽暗牢房與人物模型，親子同行可以先向孩子介紹展覽內容。', '拍攝時避開其他旅客，別碰觸木柵、道具與展示面板。'],
+    questionsTitle: '地牢參觀常見問題',
+    questions: [
+      ['總兵署地牢在哪裡？','地牢位於大堂下方的地下展示空間，參觀時依館內導覽標示尋找入口。'],
+      ['牢房裡有人嗎？','照片中的人物是展覽使用的情境模型，搭配木柵欄呈現過去的關押場景。'],
+      ['這裡展示什麼？','除了木柵牢房與人物情境，也能看到刑獄主題圖像、道具及相關的歷史展示。'],
+      ['適合親子參觀嗎？','可以依孩子對昏暗場景的接受程度安排；先從大堂的歷史故事切入，再一起走入地下展區。'],
+    ],
+    linksTitle:'接著探索總兵署',
+    related: [['入口與大堂實拍','/inside/entrance-main-hall/','先理解官署中軸與審判空間'],['建築歷史與模型','/history/building-evolution/','對照清初與清末建築格局'],['全部室內空間','/inside/','從頭門一路走到後院'],['互動平面地圖','/map/','找到展區與主要通道']],
+    sourcesTitle:'歷史資料',
+    explore:'前往總兵署',
+    artwork:'神獸圖案與展示台',
+  },
+  'zh-Hans': {
+    eyebrow: '馆内实拍 · 地牢与刑狱文化',
+    crumb: '地牢实拍导览',
+    title: '清金门镇总兵署地牢：木栅牢房、刑狱展示与地下空间',
+    description: '清金门镇总兵署地牢实拍指南：从大堂认识清代官署审判，再看地下展示区的木栅牢房、人物情境、墙面神兽图案与展示道具。附参观顺序和照片。',
+    intro: '从气派的大堂走向地下展示空间，总兵署的另一面也出现在眼前。木制牢栅、人物情境和墙面图像，把清代官署的刑狱制度变成可以近距离阅读的历史场景。',
+    facts: [['位置','大堂附近的地下展示区'],['看点','木栅牢房与人物情境'],['图像','墙面神兽彩绘与展示道具'],['照片','2张现场实拍']],
+    note: '先看大堂的官署审判情境，再走进地牢展区，两段展示放在一起更容易理解清代军政官署的运作。',
+    snapshot: '现场实拍 · 牢房木栅',
+    cellTitle: '木栅栏后的人物情境：地牢最有记忆点的画面',
+    cellBody: [
+      '照片左侧是一整排深色木栅栏，栏杆后能看到人物模型的手臂与衣袖；右侧是较开阔的通道、白色柱体和通往另一层的楼梯。灯光比院落昏暗，让地牢展示与大堂形成完全不同的空间气氛。',
+      '木栅和人物模型是读懂地牢展区的线索：它把“关押”这个抽象概念，放进能看到尺度、通道和界线的具体空间。可以特别留意栅栏密度、囚室与通道的关系，以及地下空间的视线变化。',
+    ],
+    cellCaption: '地牢现场实拍：左侧木栅栏与人物情境模型，右侧可见通道、立柱和楼梯。',
+    detailsTitle: '照片中的四个细节',
+    details: [
+      ['木制栅栏','深色直立栏杆形成牢房界线，与上方宽敞的厅堂鲜明对比。'],
+      ['人物情境','栏杆后方的模型帮助游客理解展览重现的关押场景。'],
+      ['地下通道','柱体、地面与转折空间呈现地牢不同于普通房间的尺度。'],
+      ['楼梯与出口','按照现场标示进出，地下空间有转角，注意脚步和同行者。'],
+    ],
+    artEyebrow: '现场展墙 · 图像与器物',
+    artTitle: '地牢墙面的神兽图案，让刑狱主题更有层次',
+    artBody: [
+      '另一张照片以墙面的大型神兽图案为主角。图案有角、长鬃、卷曲尾部和火焰般的线条，下方摆放木制展示台及几件道具。粗犷的墙面质感和鲜明的彩绘，与木栅牢房形成对照。',
+      '这些图像和器物可以放在“刑狱文化如何被展示”的角度理解：一边是具体的牢房场景，一边是符号、艺术和陈列。参观时可以把图像的象征意义与展品的实际用途分开阅读。',
+    ],
+    artCaption: '馆内实拍：地牢展示墙面的神兽彩绘、木制展示台与情境道具。',
+    storyEyebrow: '历史脉络',
+    storyTitle: '地牢与大堂，原来讲的是同一段官署历史',
+    storyBody: [
+      '清金门镇总兵署是清代金门重要的军政官署。大堂通过场景重现官员处理公务、审判的情境；地下地牢则以牢房、人物模型和刑罚展示，带游客认识清代官署的司法与军纪。',
+      '文化部国家文化资产资料介绍了由东侧历史、中央生活与审判、再到西侧水师和文物展区的游览动线。地牢属于中央情境展示的一部分，是认识官署职能的延伸。',
+      '参观时可以把展览情境和建筑历史一起读：木栅、人物及道具负责讲述故事，官署的布局则能在建筑模型与历史专题里找到更完整的背景。',
+    ],
+    routeEyebrow: '推荐参观顺序',
+    routeTitle: '从头门、大堂到地牢，这样走最顺',
+    route: [
+      ['头门与前庭','观察入口匾额与前庭中轴，找到大堂所在位置。'],
+      ['大堂审判情境','留意官案和人物陈设，认识总兵处理军政事务的空间。'],
+      ['地下地牢展示','沿馆内指示进入，先看木栅牢房与人物模型，再看墙面神兽图案和展示道具。'],
+      ['回到两侧展区','继续看东、西室的刑律与官署主题展陈，再安排其他房间。'],
+    ],
+    tipsTitle:'进入地下展区前的小提醒',
+    tips:['地下楼梯和转角需要留意脚步，穿舒服的鞋更合适。','地牢场景包含幽暗牢房与人物模型，亲子同行可以先给孩子介绍展览主题。','拍照时避开其他游客，不要触碰木栅、道具和展示面板。'],
+    questionsTitle:'地牢参观常见问题',
+    questions:[
+      ['总兵署地牢在哪里？','地牢位于大堂下方的地下展示空间，参观时沿馆内导览标示寻找入口。'],
+      ['牢房里有人吗？','照片中的人物是展览用的情境模型，配合木栅栏呈现过去的关押场景。'],
+      ['这里展示什么？','除了木栅牢房与人物情境，还可以看到刑狱主题图像、道具与相关历史说明。'],
+      ['适合亲子参观吗？','可根据孩子对昏暗场景的接受程度安排；先从大堂的历史故事切入，再一同进入地牢展区。'],
+    ],
+    linksTitle:'继续探索总兵署',
+    related:[['入口与大堂实拍','/inside/entrance-main-hall/','先读懂官署中轴与审判空间'],['建筑历史与模型','/history/building-evolution/','对照清初与清末的建筑布局'],['全部室内空间','/inside/','从头门一路走到后院'],['互动平面地图','/map/','找到展区和主要通道']],
+    sourcesTitle:'历史资料',
+    explore:'导航到总兵署',
+    artwork:'神兽图案与展示台',
+  },
+  en: {
+    eyebrow: 'On-site photos · Dungeon exhibit',
+    crumb: 'Dungeon photo guide',
+    title: 'Inside the Kinmen Military Headquarters Dungeon: Cells and Qing-era Justice',
+    description: 'Explore the dungeon display inside Kinmen Military Headquarters through two on-site photos. See wooden cell bars, a prisoner figure, the underground passage, a painted mythical beast and the exhibition context.',
+    intro: 'From the formal main hall, the visit moves into a very different space underground. Wooden cell bars, staged figures and a striking painted beast make the exhibition on detention and Qing-era justice especially memorable.',
+    facts: [['Where','Underground exhibition near the main hall'],['Highlights','Wooden cell bars and a staged figure'],['Artwork','Painted mythical beast and display props'],['Photos','Two on-site photographs']],
+    note: 'Visit the main hall first, then explore the dungeon display: the two settings together explain different responsibilities of the Qing administrative and military headquarters.',
+    snapshot: 'On-site photograph · Cell enclosure',
+    cellTitle: 'Behind the wooden bars: the dungeon’s most evocative scene',
+    cellBody: [
+      'One photograph shows a long row of dark wooden bars on the left, with the arms and clothing of a display figure visible behind them. On the right is an open corridor with white columns and a staircase. Its muted light feels quite different from the open courtyard above.',
+      'The bars and mannequin turn the idea of confinement into a spatial story. Look at the narrow gaps between the posts, the relationship between the enclosure and passage, and how little of the interior can be seen from outside the cell.',
+    ],
+    cellCaption: 'On-site photograph of the dungeon exhibition: timber bars and a staged prisoner figure, with a corridor, column and stairway beyond.',
+    detailsTitle: 'Four details worth noticing',
+    details: [
+      ['Timber cell bars','The closely spaced wooden posts define the enclosure and contrast with the large ceremonial halls above.'],
+      ['Staged figure','A mannequin behind the bars helps communicate the setting of historical confinement.'],
+      ['Underground passage','Columns, floor and turning space give the gallery a more compact scale.'],
+      ['Stairs and exit','Follow the signs and watch your step around turns and stair edges.'],
+    ],
+    artEyebrow: 'On-site artwork · Symbols and display objects',
+    artTitle: 'A painted mythical beast brings another layer to the exhibition',
+    artBody: [
+      'The second photo focuses on a large creature painted on the exhibition wall. Horns, a flowing mane, a curling tail and flame-like lines stand out against the textured background. A timber display platform and several small exhibit props sit below the artwork.',
+      'Together, the two photos show different ways a museum can explain judicial history: a staged cell gives the physical setting, while artwork and objects offer visual symbolism. The labels beside each exhibit can add the context for individual objects.',
+    ],
+    artCaption: 'On-site photograph of the dungeon exhibit’s painted mythical creature, timber display platform and exhibition props.',
+    storyEyebrow: 'Historical context',
+    storyTitle: 'How the dungeon connects with the main hall',
+    storyBody: [
+      'Kinmen Military Headquarters was an important military and administrative compound under the Qing. The main hall stages scenes of an official conducting proceedings, while the underground dungeon gallery uses cells, mannequins and punishment-themed exhibits to explore justice and military discipline.',
+      'Taiwan’s National Cultural Heritage database describes the museum route as moving from regional history displays to scenes of life and proceedings in the central compound, before reaching the west-side naval and artefact galleries. The dungeon is part of that central interpretive display.',
+      'The wooden bars, figures and props are museum presentations of historical subjects. For the building’s development and the original spatial layout, continue to the architectural-history guide and scale model.',
+    ],
+    routeEyebrow: 'Suggested walking order',
+    routeTitle: 'From the gate to the main hall and down to the dungeon',
+    route: [
+      ['Main gate and forecourt','See the entrance sign and follow the ceremonial central axis.'],
+      ['Main hall','Look at the official desk and staged proceedings to understand the headquarters’ administrative role.'],
+      ['Dungeon gallery','Follow the on-site signs. Begin with the barred cell and figure, then inspect the painted beast and display objects.'],
+      ['Side galleries','Continue to the adjacent historical law and office displays before exploring the remaining rooms.'],
+    ],
+    tipsTitle:'Before you go downstairs',
+    tips:['Watch your step around underground stairs and bends; comfortable shoes help.','The darkened cell and mannequin display may feel intense to younger children; explain the subject before entering.','Give other visitors space when taking photographs and leave the bars and exhibit objects untouched.'],
+    questionsTitle:'Frequently asked questions',
+    questions:[
+      ['Where is the dungeon?','It is an underground display beneath the main hall area. Follow the museum signs to the entrance.'],
+      ['Is the person behind the bars real?','No. The figure in the photo is an exhibition mannequin used to recreate a historical detention scene.'],
+      ['What can I see there?','Wooden barred cells, staged figures, punishment-themed artwork, props and related historical interpretation.'],
+      ['Is it suitable for children?','It depends on their comfort with dark exhibition spaces. The main hall offers a good place to introduce the historical context first.'],
+    ],
+    linksTitle:'Continue exploring the headquarters',
+    related:[['Main Gate to Great Hall','/inside/entrance-main-hall/','Start with the entrance and ceremonial spaces'],['Architectural history','/history/building-evolution/','Compare the early and late Qing layouts'],['All interior spaces','/inside/','Explore the compound room by room'],['Interactive visitor map','/map/','Find the main halls and exhibition zones']],
+    sourcesTitle:'Historical references',
+    explore:'Directions to the headquarters',
+    artwork:'Painted creature and display platform',
+  },
+} as const;
+
+const c = translations[locale];
+const articleFaq = {
+  '@type': 'FAQPage',
+  mainEntity: c.questions.map(([question, answer]) => ({
+    '@type': 'Question', name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+const photoPath = '/photos/';
+---
+
+<Layout title={c.title} description={c.description} active="/map/" pageType="Article" structuredData={articleFaq}>
+  <PageHeader eyebrow={c.eyebrow} crumb={c.crumb} title={c.title} intro={c.intro}>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#cell" class="btn btn-primary">{c.facts[1][1]} ↓</a>
+      <a href="#artwork" class="btn btn-secondary">{c.artwork} ↓</a>
+    </div>
+  </PageHeader>
+
+  <main class="container-page py-12">
+    <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {c.facts.map(([label, value]) => (
+        <div class="card p-5"><div class="text-xs text-[var(--color-slate)]">{label}</div><div class="mt-2 font-serif text-lg font-bold text-[var(--color-ink)]">{value}</div></div>
+      ))}
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-[var(--color-slate-line)] bg-[var(--color-paper-deep)] p-6">
+      <p class="leading-8 text-[var(--color-wood-soft)]">{c.note}</p>
+      <a href={lp('/inside/entrance-main-hall/')} class="mt-4 inline-flex text-sm font-semibold text-[var(--color-brick)] underline underline-offset-4">{c.related[0][0]} →</a>
+    </section>
+
+    <section id="cell" class="mt-20 scroll-mt-24">
+      <p class="eyebrow">{c.snapshot}</p>
+      <h2 class="mt-2 max-w-4xl font-serif text-3xl font-bold text-[var(--color-ink)]">{c.cellTitle}</h2>
+      <div class="mt-7 grid gap-7 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+        <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <a href={photoPath + 'onsite-dungeon-cell.webp'} target="_blank" rel="noopener noreferrer">
+            <img src={photoPath + 'onsite-dungeon-cell.webp'} alt={c.cellCaption} width="960" height="540" loading="eager" decoding="async" fetchpriority="high" class="w-full object-contain bg-[var(--color-paper-deep)]"/>
+          </a>
+          <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{c.cellCaption}</figcaption>
+        </figure>
+        <div>{c.cellBody.map((paragraph) => <p class="mb-5 leading-8 text-[var(--color-wood-soft)]">{paragraph}</p>)}</div>
+      </div>
+      <h3 class="mt-10 font-serif text-2xl font-bold text-[var(--color-ink)]">{c.detailsTitle}</h3>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {c.details.map(([title, description], index) => (
+          <article class="card"><span class="text-sm font-bold text-[var(--color-brick)]">0{index + 1}</span><h4 class="mt-2 font-serif text-xl font-bold">{title}</h4><p class="mt-2 text-sm leading-7">{description}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section id="artwork" class="mt-20 scroll-mt-24">
+      <div class="grid gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+        <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <a href={photoPath + 'onsite-dungeon-mural.webp'} target="_blank" rel="noopener noreferrer">
+            <img src={photoPath + 'onsite-dungeon-mural.webp'} alt={c.artCaption} width="560" height="996" loading="lazy" decoding="async" class="w-full object-contain bg-[var(--color-paper-deep)]"/>
+          </a>
+          <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{c.artCaption}</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">{c.artEyebrow}</p>
+          <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{c.artTitle}</h2>
+          {c.artBody.map((paragraph) => <p class="mt-5 leading-8 text-[var(--color-wood-soft)]">{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-20 rounded-3xl bg-[var(--color-paper-deep)] p-6 sm:p-9">
+      <p class="eyebrow">{c.storyEyebrow}</p>
+      <h2 class="mt-2 max-w-4xl font-serif text-3xl font-bold text-[var(--color-ink)]">{c.storyTitle}</h2>
+      <div class="mt-5 max-w-4xl space-y-5">{c.storyBody.map((paragraph) => <p class="leading-8 text-[var(--color-wood-soft)]">{paragraph}</p>)}</div>
+    </section>
+
+    <section class="mt-20">
+      <p class="eyebrow">{c.routeEyebrow}</p>
+      <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{c.routeTitle}</h2>
+      <ol class="mt-7 grid gap-4 md:grid-cols-2">
+        {c.route.map(([title, description], index) => (
+          <li class="card flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full step-num text-sm font-bold">{index+1}</span>
+            <div><h3 class="font-serif text-xl font-bold">{title}</h3><p class="mt-2 text-sm leading-7">{description}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-7 rounded-2xl border border-[var(--color-slate-line)] bg-white p-6">
+        <h3 class="font-serif text-xl font-bold">{c.tipsTitle}</h3>
+        <ul class="mt-4 space-y-3">{c.tips.map((tip) => <li class="flex gap-3 text-sm leading-7 text-[var(--color-wood-soft)]"><span class="text-[var(--color-brick)]">•</span><span>{tip}</span></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.questionsTitle}</h2>
+      <div class="mt-6 max-w-4xl divide-y divide-[var(--color-slate-line)] overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+        {c.questions.map(([question, answer], index) => (
+          <details class="group" open={index===0}>
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium text-[var(--color-ink)]">{question}<span class="text-[var(--color-brick)] group-open:rotate-45">＋</span></summary>
+            <p class="px-5 pb-5 text-sm leading-7 text-[var(--color-wood-soft)]">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class="font-serif text-3xl font-bold text-[var(--color-ink)]">{c.linksTitle}</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">{c.related.map(([label, path, detail]) => (
+        <a href={lp(path)} class="card group"><h3 class="font-serif text-xl font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brick)]">{label} →</h3><p class="mt-2 text-sm leading-7">{detail}</p></a>
+      ))}</div>
+      <a href={attraction.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-7">{c.explore} ↗</a>
+    </section>
+
+    <section class="mt-16 border-t border-[var(--color-slate-line)] pt-8">
+      <h2 class="font-serif text-xl font-bold text-[var(--color-ink)]">{c.sourcesTitle}</h2>
+      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+        <a href="https://nchdb.boch.gov.tw/assets/overview/monument/19911123000008" target="_blank" rel="noopener noreferrer" class="text-sm text-[var(--color-brick)] underline underline-offset-4">National Cultural Heritage Database ↗</a>
+        <a href="https://kinmen.travel/zh-tw/Travel/Attraction/393" target="_blank" rel="noopener noreferrer" class="text-sm text-[var(--color-brick)] underline underline-offset-4">Kinmen Tourism ↗</a>
+      </div>
+    </section>
+  </main>
+</Layout>

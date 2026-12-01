@@ -1,0 +1,12 @@
+---
+import DungeonGuidePage from '../../../../components/DungeonGuidePage.astro';
+import type { TranslatedLocale } from '../../../../i18n/content';
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'zh-cn' }, props: { locale: 'zh-Hans' } },
+    { params: { locale: 'en' }, props: { locale: 'en' } },
+  ];
+}
+const { locale } = Astro.props as { locale: TranslatedLocale };
+---
+<DungeonGuidePage locale={locale} />
