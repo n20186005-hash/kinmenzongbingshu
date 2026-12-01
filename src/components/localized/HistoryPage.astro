@@ -27,13 +27,13 @@ const copy = locale === 'en' ? {
   description: 'The complete history of the Kinmen Military Headquarters, from a Ming scholar’s residence to Qing coastal administration and a modern heritage site.',
   intro: 'Originally the Ming residence of Xu Xie, the site was rebuilt as an official headquarters by General Chen Long in 1682.',
   roleTitle: 'What was a regional commander?', role: 'A zongbing was a senior officer of the Qing Green Standard Army with responsibility for the military affairs of a region. The Kinmen commander directed naval units and coastal defence and was effectively the area’s highest military authority.',
-  inside: 'Explore every interior space', route: 'Take the 90-minute history route',
+  inside: 'Explore every interior space', route: 'Take the 90-minute history route', building: 'Explore the scale model and architectural evolution',
 } : {
   title: '从丛青轩到海防中枢', eyebrow: '历史沿革', crumb: '历史沿革',
   description: '清金门镇总兵署完整历史：从明代许獬故宅丛青轩、1682 年改建官署，到今天的文化展示空间。',
   intro: '明代许獬故宅“丛青轩”，清康熙二十一年（1682）由总兵陈龙改建为官署。',
   roleTitle: '总兵是什么官？', role: '总兵是清代绿营的高阶武官，统辖一镇军务。金门镇总兵负责金门及周边海域水师与海防，相当于地区最高军事长官，总兵署就是其办公与统兵的官署。',
-  inside: '查看署内各个空间', route: '走 90 分钟深度路线',
+  inside: '查看署内各个空间', route: '走 90 分钟深度路线', building: '查看实拍建筑模型与沿革',
 };
 ---
 <Layout title={copy.eyebrow} description={copy.description} active="/history/" pageType="Article">
@@ -46,7 +46,7 @@ const copy = locale === 'en' ? {
       </li>)}
     </ol>
     <div class="mt-4 rounded-2xl bg-[var(--color-paper-deep)] p-6"><h3 class="font-serif text-xl font-bold text-[var(--color-ink)]">{copy.roleTitle}</h3><p class="mt-2 leading-8 text-[var(--color-wood-soft)]">{copy.role}</p></div>
-    <div class="mt-6 flex flex-wrap gap-3"><a href={localizedPath(locale, '/inside/')} class="btn btn-primary">{copy.inside} →</a><a href={localizedPath(locale, '/routes/90-minute/')} class="btn btn-secondary">{copy.route} →</a></div>
+    <div class="mt-6 flex flex-wrap gap-3"><a href={localizedPath(locale, '/history/building-evolution/')} class="btn btn-primary">{copy.building} →</a><a href={localizedPath(locale, '/inside/')} class="btn btn-secondary">{copy.inside} →</a><a href={localizedPath(locale, '/routes/90-minute/')} class="btn btn-secondary">{copy.route} →</a></div>
   </div></div>
 
   <HistoryDeepDive showTimeline={false} class="pb-16" />
