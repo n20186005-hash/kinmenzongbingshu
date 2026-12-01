@@ -15,7 +15,7 @@ const translations = {
     title: '清金門鎮總兵署地牢：木柵牢房、刑獄展示與地下空間',
     description: '清金門鎮總兵署地牢實拍指南：從大堂理解清代官署審判，再看地下展示區的木柵牢房、人物情境、壁面神獸圖案與展示道具。附參觀順序與照片。',
     intro: '從氣派的大堂走向地下展示空間，總兵署的另一面也展現在眼前。木製牢柵、人物情境和壁面圖像，把清代官署的刑獄制度化成可以近距離閱讀的歷史場景。',
-    facts: [['位置','大堂周邊的地下展示區'],['看點','木柵牢房與人物情境'],['圖像','壁面神獸彩繪與展示道具'],['照片','2 張現場實拍']],
+    facts: [['位置','大堂周邊的地下展示區'],['看點','木柵牢房與人物情境'],['圖像','壁面神獸彩繪與展示道具'],['照片','3 張現場實拍']],
     note: '先看大堂的官署審判情境，再走進地牢展區，兩段展示放在一起更能理解清代軍政官署的運作。',
     snapshot: '現場實拍 · 牢房木柵',
     cellTitle: '木柵欄後的人物情境：地牢最有記憶點的畫面',
@@ -74,7 +74,7 @@ const translations = {
     title: '清金门镇总兵署地牢：木栅牢房、刑狱展示与地下空间',
     description: '清金门镇总兵署地牢实拍指南：从大堂认识清代官署审判，再看地下展示区的木栅牢房、人物情境、墙面神兽图案与展示道具。附参观顺序和照片。',
     intro: '从气派的大堂走向地下展示空间，总兵署的另一面也出现在眼前。木制牢栅、人物情境和墙面图像，把清代官署的刑狱制度变成可以近距离阅读的历史场景。',
-    facts: [['位置','大堂附近的地下展示区'],['看点','木栅牢房与人物情境'],['图像','墙面神兽彩绘与展示道具'],['照片','2张现场实拍']],
+    facts: [['位置','大堂附近的地下展示区'],['看点','木栅牢房与人物情境'],['图像','墙面神兽彩绘与展示道具'],['照片','3张现场实拍']],
     note: '先看大堂的官署审判情境，再走进地牢展区，两段展示放在一起更容易理解清代军政官署的运作。',
     snapshot: '现场实拍 · 牢房木栅',
     cellTitle: '木栅栏后的人物情境：地牢最有记忆点的画面',
@@ -131,9 +131,9 @@ const translations = {
     eyebrow: 'On-site photos · Dungeon exhibit',
     crumb: 'Dungeon photo guide',
     title: 'Inside the Kinmen Military Headquarters Dungeon: Cells and Qing-era Justice',
-    description: 'Explore the dungeon display inside Kinmen Military Headquarters through two on-site photos. See wooden cell bars, a prisoner figure, the underground passage, a painted mythical beast and the exhibition context.',
+    description: 'Explore the dungeon display inside Kinmen Military Headquarters through three on-site photos. See wooden cell bars, a prisoner figure, the underground passage, a painted mythical beast and the exhibition context.',
     intro: 'From the formal main hall, the visit moves into a very different space underground. Wooden cell bars, staged figures and a striking painted beast make the exhibition on detention and Qing-era justice especially memorable.',
-    facts: [['Where','Underground exhibition near the main hall'],['Highlights','Wooden cell bars and a staged figure'],['Artwork','Painted mythical beast and display props'],['Photos','Two on-site photographs']],
+    facts: [['Where','Underground exhibition near the main hall'],['Highlights','Wooden cell bars and a staged figure'],['Artwork','Painted mythical beast and display props'],['Photos','Three on-site photographs']],
     note: 'Visit the main hall first, then explore the dungeon display: the two settings together explain different responsibilities of the Qing administrative and military headquarters.',
     snapshot: 'On-site photograph · Cell enclosure',
     cellTitle: 'Behind the wooden bars: the dungeon’s most evocative scene',
@@ -189,6 +189,35 @@ const translations = {
 } as const;
 
 const c = translations[locale];
+const eastRoom = locale === 'en' ? {
+  eyebrow:'The East Room · Five Punishments',
+  title:'The East Room sign explains the Five Punishments and Ten Abominations',
+  paragraphs:[
+    'The photographed bilingual panel is titled “Eastern Room — Five Punishments.” It introduces the history of Chinese criminal penalties from the Xia, Shang and Zhou periods and explains how Qing legal practice drew extensively on Ming law.',
+    'The panel connects this subject to the military commander’s responsibility for hearing criminal cases. It identifies the Five Punishments and Ten Abominations as the themes of the neighbouring exhibition.',
+    'The East Room interpretation is a separate gallery from the underground detention scene. Read this panel alongside the staged wooden-barred cell to understand how the site presents law, punishment and the operations of a Qing military headquarters.',
+  ],
+  caption:'Original photograph of the “Eastern Room — Five Punishments” bilingual panel; open the full-size JPG to read all the text.',
+} : locale === 'zh-Hans' ? {
+  eyebrow:'东室 · 五刑',
+  title:'东室展牌：五刑、十恶与清代官署审判',
+  paragraphs:[
+    '这张现场介绍牌的标题是“东室－五刑”。展牌从夏、商、周的刑罚制度说起，并解释清代法律制度与明代律法之间的承继关系。',
+    '展牌还指出，清金门镇总兵署涉及民人刑事审判职能，因此展区通过“五刑”“十恶”介绍古代法律中的刑罚与重要罪名。',
+    '东室与地下地牢是不同的展示空间：先在东室读懂刑律概念，再到地牢看木栅牢房和人物情境，会更容易串联官署审判与关押展示。',
+  ],
+  caption:'东室“五刑”中英双语展牌的完整原始照片，点击可放大阅读文字。',
+} : {
+  eyebrow:'東室 · 五刑',
+  title:'東室展牌：五刑、十惡與清代官署審判',
+  paragraphs:[
+    '這張現場介紹牌的標題是「東室－五刑」。展牌從夏、商、周時期的刑罰制度談起，並說明清代律法如何承襲明代法制。',
+    '展牌亦提及清金門鎮總兵署負有審判民人刑事案件之責，並以「五刑」「十惡」作為古代刑罰與重要罪名的介紹主題。',
+    '東室和地下地牢屬於不同展區：先讀東室的刑律說明，再看地牢的木柵、人物情境及展示道具，便能把官署審判與關押兩個面向連在一起。',
+  ],
+  caption:'東室「五刑」中英雙語展牌原始實拍，點開可放大閱讀完整文字。',
+};
+
 const articleFaq = {
   '@type': 'FAQPage',
   mainEntity: c.questions.map(([question, answer]) => ({
@@ -252,6 +281,22 @@ const photoPath = '/photos/';
           <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{c.artTitle}</h2>
           {c.artBody.map((paragraph) => <p class="mt-5 leading-8 text-[var(--color-wood-soft)]">{paragraph}</p>)}
         </div>
+      </div>
+    </section>
+
+    <section id="east-room-five-punishments" class="mt-20 scroll-mt-24">
+      <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <div>
+          <p class="eyebrow">{eastRoom.eyebrow}</p>
+          <h2 class="mt-2 font-serif text-3xl font-bold text-[var(--color-ink)]">{eastRoom.title}</h2>
+          {eastRoom.paragraphs.map(p=><p class="mt-5 leading-8 text-[var(--color-wood-soft)]">{p}</p>)}
+        </div>
+        <figure class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+          <a href="/photos/dungeon/IMG_20260321_175156.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/photos/dungeon/IMG_20260321_175156.jpg" width="2600" height="4624" alt={eastRoom.caption} loading="lazy" decoding="async" class="max-h-[860px] w-full object-contain bg-[var(--color-paper-deep)]"/>
+          </a>
+          <figcaption class="p-5 text-sm leading-7 text-[var(--color-wood-soft)]">{eastRoom.caption}</figcaption>
+        </figure>
       </div>
     </section>
 
