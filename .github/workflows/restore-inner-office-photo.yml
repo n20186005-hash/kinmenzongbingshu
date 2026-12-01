@@ -1,0 +1,42 @@
+name: Restore original inner office photo
+on:
+  push:
+    branches:
+      - codex/inner-office-mingjian-20261201
+    paths:
+      - .github/workflows/restore-inner-office-photo.yml
+permissions:
+  contents: write
+jobs:
+  restore-original:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Reconstruct exact original JPEG and verify SHA-256
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, hashlib
+          parts = sorted(Path('.photo-ingest/inner-mingjian').glob('part-*.b64'))
+          assert len(parts) == 20, f'Expected 20 chunks, got {len(parts)}'
+          encoded = ''.join(part.read_text(encoding='ascii') for part in parts)
+          raw = base64.b64decode(encoded, validate=True)
+          expected = 'b61cede690073a30eb48e50894c201d7a3acea592afad34a48d8426883968480'
+          actual = hashlib.sha256(raw).hexdigest()
+          assert actual == expected, f'SHA-256 mismatch: {actual}'
+          output = Path('public/photos/inner-office-mingjian-original.jpg')
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_bytes(raw)
+          print(f'Original JPEG restored without changing bytes ({len(raw)} bytes).')
+          PY
+      - name: Commit exact full-resolution photo to the topic branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/photos/inner-office-mingjian-original.jpg
+          git rm -r .photo-ingest/inner-mingjian
+          git commit -m "Add exact 2600x4624 inner office Mingjian photo (SHA-256 verified)"
+          git push origin HEAD:refs/heads/codex/inner-office-mingjian-20261201
